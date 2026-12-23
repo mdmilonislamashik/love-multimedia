@@ -150,7 +150,8 @@ export default function ULMPersonal() {
   if (loading) return <div style={styles.loading}>Loading your private cloud drive…</div>;
 
   return (
-    <div className="ulm-drive-page" style={styles.page}>\n      <style>{`@media (max-width: 720px) {.ulm-drive-page { flex-direction: column !important; }.drive-sidebar { width: auto !important; display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 14px !important; }.drive-sidebar > :first-child, .drive-sidebar .storage, .drive-sidebar .logout { grid-column: 1 / -1; }.drive-main { padding: 14px !important; }.drive-main header { flex-wrap: wrap; }.drive-main header input { flex-basis: 65%; }.drive-main header span { flex-basis: 100%; max-width: 100% !important; }.drive-main > div[role="status"] { overflow-wrap: anywhere; }}`}</style>
+    <div className="ulm-drive-page" style={styles.page}>
+      <style>{`@media (max-width: 720px) {.ulm-drive-page { flex-direction: column !important; }.drive-sidebar { width: auto !important; display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 14px !important; }.drive-sidebar > :first-child, .drive-sidebar .storage, .drive-sidebar .logout { grid-column: 1 / -1; }.drive-main { padding: 14px !important; }.drive-main header { flex-wrap: wrap; }.drive-main header input { flex-basis: 65%; }.drive-main header span { flex-basis: 100%; max-width: 100% !important; }.drive-main > div[role="status"] { overflow-wrap: anywhere; }}`}</style>
       <aside className="drive-sidebar" style={styles.sidebar}>
         <div style={styles.brand}>ULM <span>CLOUD</span></div>
         <button style={styles.primary} onClick={createFolder} disabled={busy}>＋ New Folder</button>
