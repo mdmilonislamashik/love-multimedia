@@ -95,13 +95,13 @@ export default function Profile({ session, onProfileUpdate }) {
   }
 
   return (
-    <div style={styles.container}>
+    <div className="profile-container" style={styles.container}>
       <div style={styles.headerSection}>
         <h1 style={styles.title}>👤 My Profile</h1>
         <p style={styles.subtitle}>আপনার প্রোফাইল কাস্টমাইজ করুন এবং ব্যক্তিগত তথ্য আপডেট রাখুন।</p>
       </div>
 
-      <div style={styles.card}>
+      <div className="profile-card" style={styles.card}>
         <form onSubmit={updateProfile} style={styles.form}>
           
           <div style={styles.avatarContainer}>
