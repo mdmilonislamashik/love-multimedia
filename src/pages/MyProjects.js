@@ -122,8 +122,12 @@ const ContactForm = () => {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    alert(`ধন্যবাদ ${formData.name}! ULM Project-এ আপনার মেসেজটি আমরা পেয়েছি।`);
-    setFormData({ name: '', email: '', message: '' });
+    const recipient = 'mdmilonislamashik@gmail.com';
+    const subject = encodeURIComponent(`ULM Project message from ${formData.name}`);
+    const body = encodeURIComponent(
+      `Name: ${formData.name}\nEmail: ${formData.email}\n\nMessage:\n${formData.message}`
+    );
+    window.location.href = `mailto:${recipient}?subject=${subject}&body=${body}`;
   };
 
   return (
