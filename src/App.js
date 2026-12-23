@@ -270,8 +270,8 @@ function AppContent({ session }) {
     <div style={{ backgroundColor: theme.bg, minHeight: '100vh', color: 'white', transition: 'background-color 0.8s ease' }}>
       <Navbar setIsLoading={setIsLoading} session={session} dbUser={dbUser} />
       {isLoading && <LoadingScreen />}
-      <main style={{ padding: '15px', opacity: isLoading ? 0 : 1, transition: 'all 0.4s ease', display: 'flex', justifyContent: 'center' }}>
-        <div style={{ background: theme.card, width: '100%', maxWidth: '1100px', padding: '25px', borderRadius: '12px', borderLeft: `6px solid ${theme.border}`, boxShadow: '0px 10px 40px rgba(0,0,0,0.6)', marginTop: '10px', boxSizing: 'border-box' }}>
+      <main style={{ padding: location.pathname === '/' ? 0 : '15px', width: '100%', boxSizing: 'border-box', overflowX: 'hidden', opacity: isLoading ? 0 : 1, transition: 'all 0.4s ease', display: 'flex', justifyContent: 'center' }}>
+        <div style={location.pathname === '/' ? { background: 'transparent', width: '100%', maxWidth: 'none', padding: 0, borderRadius: 0, borderLeft: 0, boxShadow: 'none', marginTop: 0, boxSizing: 'border-box' } : { background: theme.card, width: '100%', maxWidth: '1100px', padding: '25px', borderRadius: '12px', borderLeft: `6px solid ${theme.border}`, boxShadow: '0px 10px 40px rgba(0,0,0,0.6)', marginTop: '10px', boxSizing: 'border-box' }}>
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/login" element={session ? <Navigate to="/profile" replace /> : <Auth />} />
