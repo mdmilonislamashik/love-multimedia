@@ -178,3 +178,77 @@ img { max-width: 100%; }
     transition-duration: .01ms !important;
   }
 }
+
+
+/* ===== Full-site 3D color atmosphere and page surfaces ===== */
+body {
+  background-color: #070b18 !important;
+  background-image:
+    radial-gradient(ellipse at 8% 12%, rgba(40, 124, 255, .24), transparent 32%),
+    radial-gradient(ellipse at 92% 18%, rgba(164, 74, 255, .20), transparent 30%),
+    radial-gradient(ellipse at 50% 100%, rgba(0, 218, 255, .10), transparent 42%),
+    linear-gradient(135deg, #050816 0%, #0b1530 48%, #090b1c 100%) !important;
+  background-attachment: fixed !important;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: .16;
+  background-image:
+    linear-gradient(rgba(104, 177, 255, .10) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(104, 177, 255, .10) 1px, transparent 1px);
+  background-size: 42px 42px;
+  mask-image: linear-gradient(to bottom, black, transparent 88%);
+}
+#root { position: relative; z-index: 1; }
+nav {
+  background: linear-gradient(110deg, rgba(7, 15, 36, .98), rgba(22, 18, 55, .96), rgba(8, 22, 42, .98)) !important;
+  border-bottom: 1px solid rgba(85, 231, 255, .32) !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, .38), 0 2px 22px rgba(79, 133, 255, .10) !important;
+  backdrop-filter: blur(18px);
+}
+/* Every routed page gets a shared dimensional surface, while the Home canvas stays full-bleed. */
+main > div > div:first-child {
+  background:
+    radial-gradient(ellipse at 0% 0%, rgba(61, 129, 255, .16), transparent 45%),
+    radial-gradient(ellipse at 100% 100%, rgba(159, 78, 255, .13), transparent 42%),
+    linear-gradient(145deg, rgba(15, 27, 55, .96), rgba(7, 13, 30, .97)) !important;
+  border: 1px solid rgba(91, 204, 255, .24) !important;
+  box-shadow: 0 24px 70px rgba(0,0,0,.48), inset 0 1px 0 rgba(255,255,255,.07), 0 0 36px rgba(73,115,255,.12) !important;
+}
+main > div > div:first-child:has(.main-container-mobile) {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+main > div > div:first-child > div,
+main > div > div:first-child section,
+main > div > div:first-child article {
+  border-color: rgba(105, 190, 255, .22);
+}
+main > div > div:first-child a,
+main > div > div:first-child button {
+  transition: transform .22s ease, box-shadow .22s ease, filter .22s ease;
+}
+main > div > div:first-child a:hover,
+main > div > div:first-child button:hover:not(:disabled) {
+  filter: brightness(1.12);
+}
+main > div > div:first-child input,
+main > div > div:first-child textarea,
+main > div > div:first-child select {
+  background: rgba(5, 12, 29, .88) !important;
+  border-color: rgba(92, 195, 255, .35) !important;
+  color: #eff7ff !important;
+  box-shadow: inset 0 2px 8px rgba(0,0,0,.28);
+}
+@media (max-width: 640px) {
+  main > div > div:first-child:not(:has(.main-container-mobile)) {
+    border-radius: 0 !important;
+    padding: 18px !important;
+    margin-top: 0 !important;
+  }
+}
