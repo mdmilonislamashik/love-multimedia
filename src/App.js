@@ -273,8 +273,9 @@ function AppContent({ session }) {
         <div style={{ background: theme.card, width: '100%', maxWidth: '1100px', padding: '25px', borderRadius: '12px', borderLeft: `6px solid ${theme.border}`, boxShadow: '0px 10px 40px rgba(0,0,0,0.6)', marginTop: '10px', boxSizing: 'border-box' }}>
           <Routes>
             <Route path="/" element={<Home />} />
-            <Route path="/profile" element={<Profile session={session} onProfileUpdate={fetchUserData} />} />
-            <Route path="/personal" element={<ULMPersonal />} />
+            <Route path="/login" element={session ? <Navigate to="/profile" replace /> : <Auth />} />
+            <Route path="/profile" element={session ? <Profile session={session} onProfileUpdate={fetchUserData} /> : <Navigate to="/login" replace />} />
+            <Route path="/personal" element={session ? <ULMPersonal /> : <Navigate to="/login" replace />} />
             <Route path="/about" element={<About />} />
             <Route path="/services" element={<Services />} />
             <Route path="/projects" element={<MyProjects />} />
@@ -308,7 +309,7 @@ export default function App() {
 
   return (
     <Router>
-      {!session ? <Auth /> : <AppContent session={session} />}
+      <AppContent session={session} />
     </Router>
   );
 }
