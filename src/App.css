@@ -109,3 +109,72 @@
     font-size: 22px !important;
   }
 }
+
+/* ===== Love Multimedia: unified 3D premium theme ===== */
+:root {
+  color-scheme: dark;
+  --ulm-bg: #070b18;
+  --ulm-panel: rgba(15, 24, 48, .88);
+  --ulm-cyan: #55e7ff;
+  --ulm-blue: #527bff;
+  --ulm-violet: #a66bff;
+  --ulm-text: #edf5ff;
+  --ulm-muted: #a9b8d0;
+}
+html { scroll-behavior: smooth; background: var(--ulm-bg); }
+body {
+  margin: 0;
+  color: var(--ulm-text);
+  background:
+    radial-gradient(ellipse at 12% 8%, rgba(42, 113, 255, .20), transparent 34%),
+    radial-gradient(ellipse at 88% 22%, rgba(153, 74, 255, .16), transparent 32%),
+    linear-gradient(145deg, #060914 0%, #0b1428 52%, #080b18 100%);
+  background-attachment: fixed;
+}
+#root { min-height: 100vh; }
+::selection { color: #06101d; background: var(--ulm-cyan); }
+::-webkit-scrollbar { width: 9px; }
+::-webkit-scrollbar-track { background: #080d1b; }
+::-webkit-scrollbar-thumb {
+  border-radius: 20px;
+  background: linear-gradient(180deg, var(--ulm-cyan), var(--ulm-violet));
+  border: 2px solid #080d1b;
+}
+a { transition: color .22s ease, filter .22s ease, transform .22s ease; }
+a:hover { filter: brightness(1.18); }
+button, input, textarea, select { font: inherit; }
+button {
+  cursor: pointer;
+  transition: transform .22s ease, box-shadow .22s ease, filter .22s ease;
+}
+button:hover:not(:disabled) {
+  filter: brightness(1.12);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(47, 180, 255, .18);
+}
+button:active:not(:disabled) { transform: translateY(1px) scale(.99); }
+input, textarea, select {
+  color: var(--ulm-text);
+  background: rgba(4, 10, 25, .78);
+  border: 1px solid rgba(99, 183, 255, .28);
+  border-radius: 12px;
+  outline: none;
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+input:focus, textarea:focus, select:focus {
+  border-color: var(--ulm-cyan);
+  box-shadow: 0 0 0 3px rgba(85, 231, 255, .13), 0 0 24px rgba(85, 231, 255, .10);
+}
+img { max-width: 100%; }
+@media (max-width: 640px) {
+  main { padding-left: 0 !important; padding-right: 0 !important; }
+  main > div { max-width: 100% !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
