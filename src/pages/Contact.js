@@ -1,24 +1,33 @@
 import React, { useState } from 'react';
+import { supabase } from '../supabaseClient';
 
 const Contact = () => {
+  const [sending, setSending] = useState(false);
+  const [formStatus, setFormStatus] = useState('');
   const [formData, setFormData] = useState({
     name: '',
     email: '',
     message: ''
   });
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    const recipient = process.env.REACT_APP_CONTACT_EMAIL;
-    if (!recipient) {
-      alert('Contact email is not configured yet. Please try again later.');
-      return;
+    setSending(true);
+    setFormStatus('');
+    try {
+      const { error } = await supabase.from('contact_messages').insert({
+        name: formData.name.trim(),
+        email: formData.email.trim(),
+        message: formData.message.trim()
+      });
+      if (error) throw error;
+      setFormStatus('আপনার মেসেজ সফলভাবে জমা হয়েছে। ধন্যবাদ!');
+      setFormData({ name: '', email: '', message: '' });
+    } catch (error) {
+      setFormStatus('মেসেজ পাঠানো যায়নি: ' + error.message);
+    } finally {
+      setSending(false);
     }
-    const subject = encodeURIComponent(`Website message from ${formData.name}`);
-    const body = encodeURIComponent(
-      `Name: ${formData.name}\nEmail: ${formData.email}\n\nMessage:\n${formData.message}`
-    );
-    window.location.href = `mailto:${recipient}?subject=${subject}&body=${body}`;
   };
 
   const handleChange = (e) => {
@@ -60,7 +69,7 @@ const Contact = () => {
 
         {/* Right Side: 3D Floating Form */}
         <div style={styles.formWrapper3D}>
-          <form onSubmit={handleSubmit} style={styles.form}>
+          <form onSubmit={handleSubmit} style={styles.form}>\n            {formStatus && <p role="status" style={{ color: formStatus.includes("সফল") ? "#55e7ff" : "#ff9b9b" }}>{formStatus}</p>}
             <div style={styles.inputContainer3D}>
               <input
                 type="text"
@@ -102,7 +111,7 @@ const Contact = () => {
               onMouseDown={(e) => e.target.style.transform = 'translateY(4px)'}
               onMouseUp={(e) => e.target.style.transform = 'translateY(0)'}
             >
-              OPEN EMAIL APP TO SEND 🚀
+              {sending ? "SENDING..." : "SEND MESSAGE 🚀"}
             </button>
           </form>
         </div>
