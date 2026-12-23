@@ -213,6 +213,7 @@ function Navbar({ setIsLoading, session, dbUser }) {
           <Link to="/multimedia" onClick={handleNavLinkClick} style={isMobile ? getMobileLinkStyle('#fd7e14', '#a04e0a') : getActiveStyle('/multimedia', styles.multimediaBtn)}>Multimedia</Link>
           <Link to="/world-film" onClick={handleNavLinkClick} style={isMobile ? getMobileLinkStyle('#ff3c3c', '#8b0000') : getActiveStyle('/world-film', styles.worldFilmBtn)}>World Film</Link>
           <Link to="/contact" onClick={handleNavLinkClick} style={isMobile ? getMobileLinkStyle('#17a2b8', '#116a7b') : getActiveStyle('/contact', styles.contactBtn)}>Contact</Link>
+          {!session && <Link to="/login" onClick={handleNavLinkClick} style={isMobile ? getMobileLinkStyle('#ffc107', '#ba8b00') : { ...baseLinkStyle, background: '#ffc107', color: '#111' }}>Login</Link>}
 
           {!isMobile && session && <UserProfileDropdown />}
 
