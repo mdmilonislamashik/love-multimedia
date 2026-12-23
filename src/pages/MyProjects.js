@@ -26,7 +26,7 @@ const Navbar = ({ onNavClick }) => {
   const navItems = ['Home', 'Projects', 'Pricing', 'Reviews', 'Contact'];
 
   return (
-    <nav style={styles.navbar}>
+    <nav className="projects-navbar" style={styles.navbar}>
       <div style={styles.navContainer}>
         <motion.div whileHover={{ scale: 1.05 }} style={styles.logo}>
           ULM<span style={{ color: '#48bb78' }}> Project</span>
