@@ -150,8 +150,8 @@ export default function ULMPersonal() {
   if (loading) return <div style={styles.loading}>Loading your private cloud drive…</div>;
 
   return (
-    <div style={styles.page}>
-      <aside style={styles.sidebar}>
+    <div className="ulm-drive-page" style={styles.page}>\n      <style>{`@media (max-width: 720px) {.ulm-drive-page { flex-direction: column !important; }.drive-sidebar { width: auto !important; display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 14px !important; }.drive-sidebar > :first-child, .drive-sidebar .storage, .drive-sidebar .logout { grid-column: 1 / -1; }.drive-main { padding: 14px !important; }.drive-main header { flex-wrap: wrap; }.drive-main header input { flex-basis: 65%; }.drive-main header span { flex-basis: 100%; max-width: 100% !important; }.drive-main > div[role="status"] { overflow-wrap: anywhere; }}`}</style>
+      <aside className="drive-sidebar" style={styles.sidebar}>
         <div style={styles.brand}>ULM <span>CLOUD</span></div>
         <button style={styles.primary} onClick={createFolder} disabled={busy}>＋ New Folder</button>
         <label style={styles.upload}>
@@ -171,7 +171,7 @@ export default function ULMPersonal() {
         </div>
         <button style={styles.logout} onClick={signOut}>Sign out</button>
       </aside>
-      <main style={styles.main}>
+      <main className="drive-main" style={styles.main}>
         <header style={styles.header}>
           <button style={styles.back} onClick={goBack} disabled={!history.length}>←</button>
           <input style={styles.search} value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search your files…" />
