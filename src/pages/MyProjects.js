@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { supabase } from '../supabaseClient';
 
 // --- Loading Component ---
 const PageLoader = ({ text = "ULM Project Loading..." }) => (
@@ -98,30 +99,34 @@ const Pricing = () => {
 // --- Contact Form ---
 const ContactForm = () => {
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
+  const [sending, setSending] = useState(false);
+  const [status, setStatus] = useState('');
 
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    const recipient = process.env.REACT_APP_CONTACT_EMAIL;
-    if (!recipient) {
-      alert('Contact email is not configured yet. Please try again later.');
-      return;
-    }
-    const subject = encodeURIComponent(`ULM Project message from ${formData.name}`);
-    const body = encodeURIComponent(
-      `Name: ${formData.name}\nEmail: ${formData.email}\n\nMessage:\n${formData.message}`
-    );
-    window.location.href = `mailto:${recipient}?subject=${subject}&body=${body}`;
+    setSending(true);
+    setStatus('');
+    try {
+      const { error } = await supabase.from('contact_messages').insert({
+        name: formData.name.trim(), email: formData.email.trim(), message: formData.message.trim()
+      });
+      if (error) throw error;
+      setStatus('আপনার মেসেজ জমা হয়েছে। ধন্যবাদ!');
+      setFormData({ name: '', email: '', message: '' });
+    } catch (error) {
+      setStatus('মেসেজ পাঠানো যায়নি: ' + error.message);
+    } finally { setSending(false); }
   };
 
   return (
     <section id="contact" style={{ padding: '80px 20px', backgroundColor: '#161b22' }}>
       <h2 style={styles.sectionHeading}>Get In <span style={{ color: '#48bb78' }}>Touch</span></h2>
       <div style={styles.contactWrapper}>
-        <form style={styles.form} onSubmit={handleSubmit}>
+        <form style={styles.form} onSubmit={handleSubmit}>\n          {status && <p role="status" style={{ color: status.includes("জমা") ? "#55e7ff" : "#ff9b9b" }}>{status}</p>}
           <input type="text" name="name" placeholder="Your Name" style={styles.input} value={formData.name} onChange={handleChange} required />
           <input type="email" name="email" placeholder="Your Email" style={styles.input} value={formData.email} onChange={handleChange} required />
           <textarea name="message" placeholder="Your Message" style={{ ...styles.input, height: '150px', resize: 'none' }} value={formData.message} onChange={handleChange} required />
