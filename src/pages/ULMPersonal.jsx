@@ -4,18 +4,14 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { supabase } from '../supabaseClient';
 
 /**
- * ULM Personal - A Secure Cloud Storage Terminal
- * Features: Biometric Login Simulation, File Management, Storage Stats
+ * ULM Personal - Authenticated file workspace
+ * Features: File Management, Storage Stats
  */
 
 const ULMPersonal = () => {
   const navigate = useNavigate();
 
   // --- States ---
-  const [isAuthorized, setIsAuthorized] = useState(false);
-  const [inputCode, setInputCode] = useState("");
-  const [error, setError] = useState(false);
-  const [scanning, setScanning] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [uploading, setUploading] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
@@ -79,17 +75,7 @@ const ULMPersonal = () => {
     return baseItems.filter(i => i.name.toLowerCase().includes(searchQuery.toLowerCase()));
   }, [items, currentFolder, searchQuery, activeMenu]);
 
-  // --- Handlers ---
-  const handleVerify = () => {
-    if (inputCode === "4472") {
-      setScanning(true);
-      setTimeout(() => { setIsAuthorized(true); setScanning(false); }, 1500);
-    } else {
-      setError(true);
-      setInputCode("");
-      setTimeout(() => setError(false), 800);
-    }
-  };
+  // Route access is already protected by the authenticated Supabase session in App.js.
 
   const uploadFile = async (e) => {
     const file = e.target.files[0];
@@ -174,9 +160,9 @@ const ULMPersonal = () => {
     return '📄';
   };
 
-  // --- Auth Screen View ---
-  if (!isAuthorized) {
-    return (
+  // No client-side PIN: authentication is enforced by the protected /personal route.
+
+  return (
       <div style={styles.pageWrapper}>
         <div style={styles.gridOverlay}></div>
         <div style={styles.centerStage}>
