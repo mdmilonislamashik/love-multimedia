@@ -164,12 +164,12 @@ export default function ULMPersonal() {
             {({drive:'☁️ My Drive',recent:'🕒 Recent',starred:'⭐ Starred',archive:'📦 Archive'})[x]}
           </button>
         )}
-        <div style={styles.storage}>
+        <div className="storage" style={styles.storage}>
           <div style={styles.row}><span>Cloud Storage</span><b>{usage.toFixed(1)}%</b></div>
           <div style={styles.track}><div style={{...styles.fill,width:usage+'%'}} /></div>
           <small>{usedGB.toFixed(2)} GB of 5 GB used</small>
         </div>
-        <button style={styles.logout} onClick={signOut}>Sign out</button>
+        <button className="logout" style={styles.logout} onClick={signOut}>Sign out</button>
       </aside>
       <main className="drive-main" style={styles.main}>
         <header style={styles.header}>
