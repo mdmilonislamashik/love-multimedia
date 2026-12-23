@@ -56,37 +56,20 @@ const Navbar = ({ onNavClick }) => {
   );
 };
 
-// --- Review Section ---
-const Reviews = () => {
-  const reviews = [
-    { id: 1, name: "Zubayer Ahmed", role: "YouTuber", text: "অসাধারণ ভিডিও এডিটিং! আমার চ্যানেলের ভিউ অনেক বেড়েছে।", avatar: "https://i.pravatar.cc/150?u=1" },
-    { id: 2, name: "Sarah Khan", role: "Business Owner", text: "আমার ই-কমার্স সাইটটি দেখতে এখন অনেক বেশি প্রফেশনাল। ধন্যবাদ!", avatar: "https://i.pravatar.cc/150?u=2" },
-    { id: 3, name: "Tanvir Hossain", role: "App Developer", text: "UI/UX ডিজাইনগুলো ছিল জাস্ট মাইন্ড ব্লোয়িং!", avatar: "https://i.pravatar.cc/150?u=3" },
-  ];
-
-  return (
-    <section id="reviews" style={{ padding: '80px 20px', backgroundColor: '#0d1117' }}>
-      <h2 style={styles.sectionHeading}>Client <span style={{ color: '#48bb78' }}>Reviews</span></h2>
-      <div style={styles.grid}>
-        {reviews.map((rev) => (
-          <motion.div key={rev.id} whileHover={{ y: -10 }} style={styles.reviewCard}>
-            <img src={rev.avatar} alt={rev.name} style={styles.avatar} />
-            <p style={styles.desc}>"{rev.text}"</p>
-            <h4 style={{ color: '#f0f6fc', margin: '10px 0 0 0' }}>{rev.name}</h4>
-            <span style={{ color: '#48bb78', fontSize: '13px' }}>{rev.role}</span>
-          </motion.div>
-        ))}
-      </div>
-    </section>
-  );
-};
+// --- Honest reviews placeholder (no fabricated client quotes) ---
+const Reviews = () => (
+  <section id="reviews" style={{ padding: '48px 20px', background: 'linear-gradient(145deg, #142b55, #30245c, #07516a)', borderRadius: '22px', margin: '24px' }}>
+    <h2 style={styles.sectionHeading}>Client <span style={{ color: '#55e7ff' }}>Reviews</span></h2>
+    <p style={{ textAlign: 'center', color: '#d8e7ff' }}>Verified client feedback will be published here with each client's permission.</p>
+  </section>
+);
 
 // --- Pricing Table ---
 const Pricing = () => {
   const plans = [
-    { title: "Basic", price: "$49", features: ["1 Video Edit", "Basic UI Design", "5 Revisions"] },
-    { title: "Standard", price: "$99", features: ["3 Video Edits", "Web Development", "Unlimited Revisions"], featured: true },
-    { title: "Premium", price: "$199", features: ["Full Branding", "Custom Web App", "24/7 Support"] },
+    { title: "Basic", price: "Custom Quote", features: ["1 Video Edit", "Basic UI Design", "5 Revisions"] },
+    { title: "Standard", price: "Custom Quote", features: ["3 Video Edits", "Web Development", "Unlimited Revisions"], featured: true },
+    { title: "Premium", price: "Custom Quote", features: ["Full Branding", "Custom Web App", "24/7 Support"] },
   ];
 
   return (
@@ -104,7 +87,7 @@ const Pricing = () => {
             <ul style={styles.featureList}>
               {plan.features.map(f => <li key={f} style={{ marginBottom: '10px' }}>{f}</li>)}
             </ul>
-            <button style={plan.featured ? styles.priceBtnActive : styles.priceBtn}>Choose Plan</button>
+            <a href="/contact" style={{ ...styles.priceBtn, display: "block", textDecoration: "none" }}>Request a Quote</a>
           </motion.div>
         ))}
       </div>
@@ -212,7 +195,7 @@ const MyProjects = () => {
         <section id="projects" style={styles.container}>
           <motion.div initial={{ opacity: 0 }} whileInView={{ opacity: 1 }}>
             <h1 style={styles.heading}>Project <span style={{ color: '#48bb78' }}>Gallery</span></h1>
-            <p style={styles.subText}>ULM Project-এর কিছু সেরা কাজ নিচে দেওয়া হলো।</p>
+            <p style={styles.subText}>নিচের ছবিগুলো নমুনা/ধারণামূলক প্রজেক্ট; এগুলো যাচাইকৃত ক্লায়েন্ট কাজ নয়।</p>
           </motion.div>
 
           <div style={styles.filterWrapper}>
