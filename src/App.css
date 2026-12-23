@@ -293,3 +293,17 @@ main article:hover, main .card:hover, main [class*="card"]:hover, main [class*="
   transform: translateY(-3px);
   box-shadow: 0 22px 46px rgba(0,0,0,.36), inset 0 1px 0 rgba(255,255,255,.14), 0 0 30px rgba(85, 231, 255, .18);
 }
+
+
+/* Responsive fixes for routed page layouts */
+@media (max-width: 700px) {
+ .contact-layout { gap: 22px !important; }
+ .contact-layout > div { min-width: 0 !important; width: 100% !important; }
+ .contact-form-panel { padding: 18px !important; transform: none !important; }
+ .auth-container { padding: 16px !important; box-sizing: border-box; }
+ .auth-card { width: 100% !important; max-width: 380px; padding: 24px 18px !important; box-sizing: border-box; }
+ .profile-container { padding: 12px !important; }
+ .profile-card { padding: 18px !important; }
+ .projects-navbar { height: auto !important; min-height: 70px; }
+ .projects-navbar ul { gap: 10px !important; flex-wrap: wrap !important; justify-content: center; }
+}
