@@ -117,7 +117,7 @@ const Auth = () => {
         </div>
 
         {/* ইমেইল ও পাসওয়ার্ড ফর্ম */}
-        <form style={authStyles.form} onSubmit={(e) => e.preventDefault()}>
+        <form style={authStyles.form} onSubmit={handleLogin}>
           <input 
             type="email" 
             placeholder="Email Address" 
@@ -137,8 +137,7 @@ const Auth = () => {
           
           <div style={authStyles.buttonGroup}>
             <button 
-              type="button" 
-              onClick={handleLogin} 
+              type="submit" 
               disabled={loading} 
               style={authStyles.loginBtn}
             >
