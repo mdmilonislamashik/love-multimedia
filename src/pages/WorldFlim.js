@@ -6,14 +6,8 @@ const WorldFilm = () => {
 
   // ১. মুভি প্ল্যাটফর্ম ডেটা
   const moviePlatforms = [
-    { name: "MovieBox PH", type: "Premium HD", desc: "Stream and download the latest global movies and trending series in high resolution.", link: "https://moviebox.ph/", icon: "📦" },
-    { name: "MLWBD", type: "Bangla Dubbed", desc: "Top site for South Indian (Tamil/Telugu) and Hollywood movies dubbed in Bengali.", link: "https://mlwbd.com", icon: "🇧🇩" },
-    { name: "Bolly4u", type: "Hindi & Dual Audio", desc: "Best platform for Bollywood Hindi movies and Dual Audio 4K/1080p downloads.", link: "https://bolly4u.org", icon: "🇮🇳" },
-    { name: "xHamster", type: "Adult Content", desc: "One of the largest global platforms for adult entertainment and premium videos.", link: "https://xhamster.com", icon: "🔞" },
-    { name: "DesiX", type: "Regional 18+", desc: "Specialized in South Asian adult content and short films for mature audiences.", link: "https://desix.net", icon: "🌶️" },
-    { name: "Bioscope", type: "Bengali Originals", desc: "Watch Dhallywood movies, Natoks, and Indian Bengali content officially.", link: "https://www.bioscopelive.com", icon: "🎭" },
-    { name: "YTS 4K", type: "Ultra HD", desc: "Download worldwide cinematic masterpieces in ultra-compressed 4K BluRay quality.", link: "https://yts.mx", icon: "💎" },
-    { name: "Movie-Hut", type: "Regional", desc: "A great collection of Indian Bengali and Kolkata-based cinema and series.", link: "https://movie-hut.com", icon: "🎬" }
+    { name: "Bioscope", type: "Official Bengali Streaming", desc: "Explore Bengali movies, dramas and entertainment through an official platform.", link: "https://www.bioscopelive.com", icon: "🎭" },
+    { name: "YouTube Movies", type: "Official Movies", desc: "Find movies and channels published by their official rights holders.", link: "https://www.youtube.com/feed/storefront", icon: "▶️" }
   ];
 
   // ২. লাইভ স্পোর্টস প্ল্যাটফর্ম (নতুন সেকশন)
@@ -21,8 +15,6 @@ const WorldFilm = () => {
     { name: "T Sports", type: "Live Cricket/Football", desc: "Bangladesh's first sports channel. Best for Tigers' matches and BPL.", link: "https://www.tsports.com/", icon: "🏏" },
     { name: "Sony LIV", type: "Premium Sports", desc: "Official broadcaster for UCL, Series A, and International Cricket.", link: "https://www.sonyliv.com/custompage/sports-47", icon: "⚽" },
     { name: "Hotstar", type: "IPL Special", desc: "Watch IPL, ICC Events, and Premier League live with premium quality.", link: "https://www.hotstar.com/in/sports", icon: "🏆" },
-    { name: "FootyBite", type: "Global Football", desc: "Best for streaming La Liga, Premier League, and Bundesliga matches.", link: "https://www.footybite.tv/", icon: "🥅" },
-    { name: "CricHD", type: "Live Channels", desc: "Access Sky Sports, BT Sport, and Willow TV for 24/7 sports coverage.", link: "https://www.crichd.com/", icon: "📺" },
     { name: "Rabbitholebd", type: "Local Sports", desc: "Watch Bangladesh National Team cricket matches live on any device.", link: "https://www.rabbitholebd.com/", icon: "🐰" }
   ];
 
@@ -164,21 +156,21 @@ const WorldFilm = () => {
       </div>
 
       <div style={styles.footerNote}>
-        <p>🎬 <b>Cinema Guide:</b> Use IDM for faster downloads. | © {new Date().getFullYear()} WorldFilm Portfolio</p>
+        <p>🎬 <b>Cinema Guide:</b> Use official licensed services and respect content rights. | © {new Date().getFullYear()} WorldFilm Portfolio</p>
       </div>
     </div>
   );
 };
 
 const styles = {
-  container: { padding: '60px 20px', backgroundColor: '#050505', minHeight: '100vh', textAlign: 'center', color: '#fff', fontFamily: "'Inter', sans-serif" },
+  container: { padding: '60px 20px', background: 'linear-gradient(145deg, #08172f, #241b50, #063d52)', minHeight: '100vh', textAlign: 'center', color: '#fff', fontFamily: "'Inter', sans-serif" },
   loadingOverlay: { position: 'fixed', top: 0, left: 0, width: '100%', height: '100%', background: 'rgba(5, 5, 5, 0.98)', display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', zIndex: 9999, backdropFilter: 'blur(12px)' },
   spinner: { width: '50px', height: '50px', border: '5px solid rgba(255, 60, 60, 0.1)', borderTop: '5px solid #ff3c3c', borderRadius: '50%' },
   header: { marginBottom: '60px' },
   title: { fontSize: 'clamp(2.5rem, 6vw, 4.5rem)', margin: 0, fontWeight: '900', textTransform: 'uppercase' },
   subtitle: { color: '#94a3b8', fontSize: '18px', marginTop: '15px', maxWidth: '800px', margin: '15px auto 0' },
   grid: { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '30px', maxWidth: '1250px', margin: '0 auto' },
-  card: { backgroundColor: '#0f0f0f', borderRadius: '28px', padding: '40px 30px', textAlign: 'left', border: '1px solid #1a202c', transition: 'all 0.4s ease' },
+  card: { background: 'linear-gradient(145deg, #18396c, #34275f, #07536a)', borderRadius: '28px', padding: '40px 30px', textAlign: 'left', border: '1px solid #1a202c', transition: 'all 0.4s ease' },
   iconBox: { fontSize: '45px', marginBottom: '20px' },
   typeTag: { backgroundColor: 'rgba(255, 60, 60, 0.12)', color: '#ff3c3c', fontSize: '10px', fontWeight: '800', padding: '5px 12px', borderRadius: '6px', display: 'inline-block', marginBottom: '15px', textTransform: 'uppercase' },
   cardTitle: { fontSize: '24px', marginBottom: '12px', fontWeight: '700' },
@@ -186,12 +178,12 @@ const styles = {
   actionBtn: { display: 'block', backgroundColor: '#ff3c3c', color: '#fff', textDecoration: 'none', padding: '12px', borderRadius: '10px', fontWeight: '700', textAlign: 'center', transition: '0.3s' },
   
   scrollContainer: {
-    maxWidth: '1100px', margin: '0 auto', height: '60vh', overflowY: 'auto', padding: '25px', backgroundColor: 'rgba(15, 15, 15, 0.8)',
+    maxWidth: '1100px', margin: '0 auto', height: '60vh', overflowY: 'auto', padding: '25px', background: 'linear-gradient(145deg, rgba(18,45,86,.9), rgba(45,32,87,.9))',
     borderRadius: '30px', border: '1px solid #1a202c', scrollbarWidth: 'thin', scrollbarColor: '#ff3c3c #0f0f0f'
   },
   listGrid: { display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))', gap: '15px' },
   channelBtn: {
-    display: 'flex', alignItems: 'center', backgroundColor: '#0a0a0a', border: '1px solid #1a202c', borderRadius: '18px', padding: '16px',
+    display: 'flex', alignItems: 'center', background: 'linear-gradient(145deg, #17345f, #35245f, #07536a)', border: '1px solid #1a202c', borderRadius: '18px', padding: '16px',
     cursor: 'pointer', textAlign: 'left', transition: 'all 0.3s ease'
   },
   btnIcon: { fontSize: '26px', marginRight: '15px' },
