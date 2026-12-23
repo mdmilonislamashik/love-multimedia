@@ -13,7 +13,7 @@ const Auth = () => {
     const checkUser = async () => {
       const { data: { session } } = await supabase.auth.getSession();
       if (session) {
-        navigate('/dashboard'); // যদি সেশন থাকে তবে ড্যাশবোর্ডে যাবে
+        navigate('/profile'); // যদি সেশন থাকে তবে ড্যাশবোর্ডে যাবে
       }
     };
     checkUser();
@@ -46,7 +46,7 @@ const Auth = () => {
       provider: 'google',
       options: {
         // লগইন শেষে আপনার বর্তমান ডোমেইনে ফিরে আসবে
-        redirectTo: window.location.origin 
+        redirectTo: window.location.origin + '/profile' 
       }
     });
     if (error) alert("Google Login Error: " + error.message);
@@ -67,7 +67,7 @@ const Auth = () => {
     } else if (data.user) {
       await ensureProfileExists(data.user); // প্রোফাইল চেক করবে
       alert("Login Successful!");
-      navigate('/dashboard'); // সফল লগইনে ড্যাশবোর্ডে রিডাইরেক্ট
+      navigate('/profile'); // সফল লগইনে ড্যাশবোর্ডে রিডাইরেক্ট
     }
     setLoading(false);
   };
