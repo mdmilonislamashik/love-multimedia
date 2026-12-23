@@ -39,7 +39,7 @@ const Contact = () => {
       <h1 style={styles.title}>Contact <span style={{color: '#61dafb'}}>Me</span></h1>
       <p style={styles.subtitle}>Let's build something amazing together! Send me a message below.</p>
 
-      <div style={styles.contentWrapper}>
+      <div className="contact-layout" style={styles.contentWrapper}>
         {/* Left Side: 3D Info Cards */}
         <div style={styles.infoSection}>
           <div style={styles.threeDCard}>
@@ -68,7 +68,7 @@ const Contact = () => {
         </div>
 
         {/* Right Side: 3D Floating Form */}
-        <div style={styles.formWrapper3D}>
+        <div className="contact-form-panel" style={styles.formWrapper3D}>
           <form onSubmit={handleSubmit} style={styles.form}>\n            {formStatus && <p role="status" style={{ color: formStatus.includes("সফল") ? "#55e7ff" : "#ff9b9b" }}>{formStatus}</p>}
             <div style={styles.inputContainer3D}>
               <input
