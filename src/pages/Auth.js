@@ -97,8 +97,8 @@ const Auth = () => {
   };
 
   return (
-    <div style={authStyles.container}>
-      <div style={authStyles.card}>
+    <div className="auth-container" style={authStyles.container}>
+      <div className="auth-card" style={authStyles.card}>
         <h2 style={authStyles.title}>UNFINISHED LOVE MULTIMEDIA</h2>
         <p style={authStyles.subtitle}>Welcome back! Please login or register.</p>
 
