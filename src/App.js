@@ -185,7 +185,7 @@ function Navbar({ setIsLoading, session, dbUser }) {
           transform: isMobile ? (isOpen ? 'translateX(0)' : 'translateX(100%)') : 'none',
           position: isMobile ? 'fixed' : 'static',
           flexDirection: isMobile ? 'column' : 'row',
-          background: isMobile ? '#0a0a0a' : 'transparent',
+          background: isMobile ? 'linear-gradient(155deg, rgba(15,44,91,.99), rgba(57,35,105,.98), rgba(7,82,105,.98))' : 'transparent',
           height: isMobile ? '100vh' : 'auto',
           width: isMobile ? '280px' : 'auto',
           top: 0, right: 0,
@@ -322,12 +322,12 @@ const baseLinkStyle = {
 };
 
 const styles = {
-  navbar: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '10px 20px', background: '#0a0a0a', borderBottom: '2px solid #222', position: 'sticky', top: 0, zIndex: 1100, height: '65px' },
+  navbar: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '10px 20px', background: 'linear-gradient(110deg, #07152f, #241b50, #07384c)', borderBottom: '1px solid rgba(85,231,255,.35)', position: 'sticky', top: 0, zIndex: 1100, height: '65px' },
   leftSection: { display: 'flex', alignItems: 'center', gap: '15px' },
   threeDotMenu: { display: 'flex', flexDirection: 'column', gap: '4px', cursor: 'pointer', zIndex: 1200 },
   dot: { width: '5px', height: '5px', backgroundColor: '#61dafb', borderRadius: '50%' },
   navLinks: { gap: '5px', display: 'flex', alignItems: 'center' },
-  loadingContainer: { position: 'fixed', top: 0, left: 0, width: '100%', height: '100%', backgroundColor: 'rgba(0,0,0,0.95)', display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', zIndex: 9999 },
+  loadingContainer: { position: 'fixed', top: 0, left: 0, width: '100%', height: '100%', background: 'linear-gradient(145deg, #102d59, #35245f, #07536a)', display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', zIndex: 9999 },
   
   homeBtn: { ...baseLinkStyle, background: '#333' },
   aboutBtn: { ...baseLinkStyle, background: '#6f42c1' },
@@ -343,7 +343,7 @@ const styles = {
   onlineBadge: { position: 'absolute', bottom: '2px', right: '0px', width: '10px', height: '10px', backgroundColor: '#24fe41', borderRadius: '50%', border: '2px solid #0a0a0a' },
 
   dropdownMenu: {
-    position: 'absolute', top: '50px', right: '0', background: '#161616', border: '1px solid #333', 
+    position: 'absolute', top: '50px', right: '0', background: 'linear-gradient(145deg, #18396c, #34275f, #07536a)', border: '1px solid rgba(85,231,255,.4)', 
     borderRadius: '12px', width: '240px', boxShadow: '0 10px 30px rgba(0,0,0,0.7)', zIndex: 1200, padding: '10px 0', overflow: 'hidden'
   },
   dropdownHeader: { display: 'flex', alignItems: 'center', padding: '15px', gap: '12px' },
