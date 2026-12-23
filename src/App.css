@@ -252,3 +252,44 @@ main > div > div:first-child select {
     margin-top: 0 !important;
   }
 }
+
+
+/* ===== Replace remaining pure-black UI surfaces with dimensional color ===== */
+:root {
+  --ulm-card-a: rgba(26, 47, 91, .98);
+  --ulm-card-b: rgba(43, 34, 91, .96);
+  --ulm-card-c: rgba(9, 91, 116, .92);
+}
+/* Catch legacy inline black/near-black card backgrounds used across individual pages. */
+main [style*="#000"],
+main [style*="#000000"],
+main [style*="#111"],
+main [style*="#111111"],
+main [style*="black"],
+main [style*="rgb(0, 0, 0)"],
+main [style*="rgb(17, 17, 17)"],
+main [style*="rgb(20, 20, 20)"],
+main [style*="background-color: rgb(0, 0, 0)"],
+main [style*="background: rgb(0, 0, 0)"] {
+  background: linear-gradient(145deg, var(--ulm-card-a) 0%, var(--ulm-card-b) 58%, rgba(8, 76, 103, .94) 100%) !important;
+  border-color: rgba(100, 222, 255, .48) !important;
+  box-shadow: 0 18px 42px rgba(0, 0, 0, .34), inset 0 1px 0 rgba(255,255,255,.12), 0 0 24px rgba(76, 146, 255, .14) !important;
+  color: #f2f7ff;
+}
+/* Explicitly recolor the mobile menu, which previously used a solid black fill. */
+.nav-links,
+.nav-links.open {
+  background: linear-gradient(155deg, rgba(15, 44, 91, .99), rgba(57, 35, 105, .98), rgba(7, 82, 105, .98)) !important;
+  border-right: 1px solid rgba(85, 231, 255, .42);
+  box-shadow: 12px 0 42px rgba(0,0,0,.42), inset -1px 0 0 rgba(255,255,255,.08);
+}
+/* Reusable raised card treatment for common page card structures. */
+main article, main .card, main [class*="card"], main [class*="Card"] {
+  background-image: linear-gradient(145deg, rgba(29, 51, 96, .94), rgba(37, 34, 83, .93), rgba(8, 76, 98, .90));
+  border-color: rgba(100, 213, 255, .38);
+  box-shadow: 0 16px 38px rgba(0,0,0,.30), inset 0 1px 0 rgba(255,255,255,.10), 0 0 22px rgba(78, 142, 255, .12);
+}
+main article:hover, main .card:hover, main [class*="card"]:hover, main [class*="Card"]:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 22px 46px rgba(0,0,0,.36), inset 0 1px 0 rgba(255,255,255,.14), 0 0 30px rgba(85, 231, 255, .18);
+}
