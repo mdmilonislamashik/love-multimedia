@@ -9,8 +9,12 @@ const Contact = () => {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    alert(`Thank you Milon Islam! Message from ${formData.name} has been sent successfully.`);
-    setFormData({ name: '', email: '', message: '' });
+    const recipient = 'mdmilonislamashik@gmail.com';
+    const subject = encodeURIComponent(`Website message from ${formData.name}`);
+    const body = encodeURIComponent(
+      `Name: ${formData.name}\nEmail: ${formData.email}\n\nMessage:\n${formData.message}`
+    );
+    window.location.href = `mailto:${recipient}?subject=${subject}&body=${body}`;
   };
 
   const handleChange = (e) => {
@@ -94,7 +98,7 @@ const Contact = () => {
               onMouseDown={(e) => e.target.style.transform = 'translateY(4px)'}
               onMouseUp={(e) => e.target.style.transform = 'translateY(0)'}
             >
-              SEND MESSAGE 🚀
+              OPEN EMAIL APP TO SEND 🚀
             </button>
           </form>
         </div>
