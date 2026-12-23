@@ -160,59 +160,7 @@ const ULMPersonal = () => {
     return '📄';
   };
 
-  // No client-side PIN: authentication is enforced by the protected /personal route.
-
-  return (
-      <div style={styles.pageWrapper}>
-        <div style={styles.gridOverlay}></div>
-        <div style={styles.centerStage}>
-          <motion.div 
-            initial={{ opacity: 0, scale: 0.9 }} 
-            animate={{ opacity: 1, scale: 1 }} 
-            style={{...styles.glassCard, borderColor: error ? '#ff3c3c' : 'rgba(0, 242, 255, 0.2)'}}
-          >
-            <div style={styles.secureHeader}>
-              <div style={styles.pulseDot}></div>
-              <h2 style={styles.titleMain}>SECURE TERMINAL</h2>
-            </div>
-            
-            <div style={styles.codeDisplay}>
-              {[...Array(4)].map((_, i) => (
-                <div key={i} style={{...styles.codeSlot, borderColor: inputCode.length > i ? '#00f2ff' : '#333'}}>
-                  {inputCode.length > i && <motion.div initial={{scale:0}} animate={{scale:1}} style={styles.activeDot} />}
-                </div>
-              ))}
-            </div>
-
-            <div style={styles.keypadGrid}>
-              {[1, 2, 3, 4, 5, 6, 7, 8, 9, "C", 0, "OK"].map((key) => (
-                <button 
-                  key={key} 
-                  onClick={() => {
-                    if (key === "C") setInputCode("");
-                    else if (key === "OK") handleVerify();
-                    else if (inputCode.length < 4) setInputCode(prev => prev + key);
-                  }} 
-                  style={styles.key} 
-                  className="key-hover"
-                >
-                  {key}
-                </button>
-              ))}
-            </div>
-
-            <div style={styles.biometricSection}>
-               <div style={styles.fingerprintBox}>
-                  {scanning && <div style={styles.laser}></div>}
-                  <span style={{fontSize:'24px'}}>🧬</span>
-               </div>
-               <p style={styles.scanText}>{scanning ? "DECRYPTING..." : "BIOMETRIC READY"}</p>
-            </div>
-          </motion.div>
-        </div>
-      </div>
-    );
-  }
+  // App.js enforces Supabase authentication before this private page is rendered.
 
   // --- Main Drive View ---
   return (
