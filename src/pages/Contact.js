@@ -69,7 +69,8 @@ const Contact = () => {
 
         {/* Right Side: 3D Floating Form */}
         <div className="contact-form-panel" style={styles.formWrapper3D}>
-          <form onSubmit={handleSubmit} style={styles.form}>\n            {formStatus && <p role="status" style={{ color: formStatus.includes("সফল") ? "#55e7ff" : "#ff9b9b" }}>{formStatus}</p>}
+          <form onSubmit={handleSubmit} style={styles.form}>
+            {formStatus && <p role="status" style={{ color: formStatus.includes("সফল") ? "#55e7ff" : "#ff9b9b" }}>{formStatus}</p>}
             <div style={styles.inputContainer3D}>
               <input
                 type="text"
