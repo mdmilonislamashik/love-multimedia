@@ -271,7 +271,7 @@ function AppContent({ session }) {
       <Navbar setIsLoading={setIsLoading} session={session} dbUser={dbUser} />
       {isLoading && <LoadingScreen />}
       <main style={{ padding: location.pathname === '/' ? 0 : '15px', width: '100%', boxSizing: 'border-box', overflowX: 'hidden', opacity: isLoading ? 0 : 1, transition: 'all 0.4s ease', display: 'flex', justifyContent: 'center' }}>
-        <div style={location.pathname === '/' ? { background: 'transparent', width: '100%', maxWidth: 'none', padding: 0, borderRadius: 0, borderLeft: 0, boxShadow: 'none', marginTop: 0, boxSizing: 'border-box' } : { background: theme.card, width: '100%', maxWidth: '1100px', padding: '25px', borderRadius: '12px', borderLeft: `6px solid ${theme.border}`, boxShadow: '0px 10px 40px rgba(0,0,0,0.6)', marginTop: '10px', boxSizing: 'border-box' }}>
+        <div style={location.pathname === '/' ? { background: 'transparent', width: '100%', maxWidth: 'none', padding: 0, borderRadius: 0, borderLeft: 0, boxShadow: 'none', marginTop: 0, boxSizing: 'border-box' } : { background: 'linear-gradient(145deg, rgba(18, 31, 59, 0.96), rgba(10, 16, 34, 0.96))', width: '100%', maxWidth: '1100px', padding: '25px', borderRadius: '22px', border: '1px solid rgba(85, 231, 255, 0.22)', boxShadow: '0 24px 65px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.06), 0 0 34px rgba(72, 125, 255, 0.10)', marginTop: '10px', boxSizing: 'border-box' }}>
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/login" element={session ? <Navigate to="/profile" replace /> : <Auth />} />
