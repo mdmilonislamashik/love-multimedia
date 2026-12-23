@@ -9,7 +9,11 @@ const Contact = () => {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    const recipient = 'mdmilonislamashik@gmail.com';
+    const recipient = process.env.REACT_APP_CONTACT_EMAIL;
+    if (!recipient) {
+      alert('Contact email is not configured yet. Please try again later.');
+      return;
+    }
     const subject = encodeURIComponent(`Website message from ${formData.name}`);
     const body = encodeURIComponent(
       `Name: ${formData.name}\nEmail: ${formData.email}\n\nMessage:\n${formData.message}`
