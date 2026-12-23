@@ -126,11 +126,12 @@ const ContactForm = () => {
     <section id="contact" style={{ padding: '80px 20px', backgroundColor: '#161b22' }}>
       <h2 style={styles.sectionHeading}>Get In <span style={{ color: '#48bb78' }}>Touch</span></h2>
       <div style={styles.contactWrapper}>
-        <form style={styles.form} onSubmit={handleSubmit}>\n          {status && <p role="status" style={{ color: status.includes("জমা") ? "#55e7ff" : "#ff9b9b" }}>{status}</p>}
+        <form style={styles.form} onSubmit={handleSubmit}>
+          {status && <p role="status" style={{ color: status.includes("জমা") ? "#55e7ff" : "#ff9b9b" }}>{status}</p>}
           <input type="text" name="name" placeholder="Your Name" style={styles.input} value={formData.name} onChange={handleChange} required />
           <input type="email" name="email" placeholder="Your Email" style={styles.input} value={formData.email} onChange={handleChange} required />
           <textarea name="message" placeholder="Your Message" style={{ ...styles.input, height: '150px', resize: 'none' }} value={formData.message} onChange={handleChange} required />
-          <motion.button whileHover={{ scale: 1.02, backgroundColor: '#3da368' }} whileTap={{ scale: 0.98 }} type="submit" style={styles.submitBtn}>
+          <motion.button whileHover={{ scale: 1.02, backgroundColor: '#3da368' }} whileTap={{ scale: 0.98 }} type="submit" disabled={sending} style={styles.submitBtn}>
             Send Message
           </motion.button>
         </form>
