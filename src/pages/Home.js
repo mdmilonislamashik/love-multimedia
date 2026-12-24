@@ -231,9 +231,9 @@ const Home = () => {
         .sun-core { position:absolute; z-index:12; width:clamp(48px,12vw,76px); height:clamp(48px,12vw,76px); border-radius:50%; background:radial-gradient(circle at 34% 30%,#fff9c4 0 5%,#fff176 13%,#ffb300 43%,#f4511e 76%,#8c2100 100%); box-shadow:0 0 18px 7px rgba(255,174,0,.65),0 0 55px 22px rgba(255,103,0,.34),0 0 110px 40px rgba(255,80,0,.13),inset -8px -8px 15px rgba(111,24,0,.35); animation:sunPulse 5s ease-in-out infinite alternate; }
         .sun-corona { position:absolute; inset:-13px; border:1px solid rgba(255,185,80,.25); border-radius:50%; box-shadow:0 0 25px rgba(255,147,41,.28); }
         @keyframes sunPulse { from { filter:brightness(.94); } to { filter:brightness(1.14); } }
-        .orbit-track { position:absolute; border:1px solid rgba(151,205,255,.20); border-radius:50%; animation:orbit linear infinite; transform-style:preserve-3d; }
+        .orbit-track { position:absolute; top:50%; left:50%; border:1px solid rgba(151,205,255,.28); border-radius:50%; transform:translate(-50%,-50%); animation:orbitPlanet linear infinite; transform-style:preserve-3d; box-sizing:border-box; }
         .orbit-track:nth-of-type(3n) { border-color:rgba(118,205,255,.27); }
-        .planet-orbiting { position:absolute; top:50%; left:-1px; border-radius:50%; transform:translateY(-50%); overflow:visible; animation:maintainSide linear infinite; transform-style:preserve-3d; box-shadow:inset -5px -4px 9px rgba(0,0,0,.72), inset 2px 2px 5px rgba(255,255,255,.36),0 0 12px rgba(92,177,255,.18); }
+        .planet-orbiting { position:absolute; top:50%; left:0; border-radius:50%; transform:translate(-50%,-50%); overflow:visible; transform-style:preserve-3d; box-shadow:inset -5px -4px 9px rgba(0,0,0,.72), inset 2px 2px 5px rgba(255,255,255,.36),0 0 12px rgba(92,177,255,.18); }
         .planet-highlight { position:absolute; inset:0; border-radius:50%; background:radial-gradient(circle at 28% 23%,rgba(255,255,255,.72),rgba(255,255,255,.12) 24%,transparent 48%,rgba(0,0,0,.48) 100%); pointer-events:none; }
         .mercury { background:radial-gradient(circle at 30% 26%,#e5e1d9,#8d8c8b 48%,#35383d 100%); }
         .mercury::before { content:""; position:absolute; inset:20%; border-radius:50%; background:radial-gradient(circle at 35% 35%,#555 0 10%,transparent 12%),radial-gradient(circle at 70% 65%,#444 0 13%,transparent 15%),radial-gradient(circle at 40% 78%,#666 0 8%,transparent 10%); opacity:.8; }
@@ -270,7 +270,7 @@ const Home = () => {
         .planet-legend-item small { display:block; color:#829bb9; font-size:8px; letter-spacing:.8px; margin-top:3px; }
         @media (max-width:768px) {
           .solar-system-section { padding-top:14px; }
-          .universe-container-mobile { width:min(600px,94vw) !important; height:min(600px,94vw) !important; transform:none !important; margin:8px 0 12px !important; }
+          .universe-container-mobile { width:min(600px,94vw) !important; height:min(600px,94vw) !important; max-width:600px; transform:none !important; margin:12px 0 20px !important; }
           .planet-legend { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
           .planet-legend-item { padding:8px; }
           .planet-legend-item b { font-size:11px; }
@@ -303,12 +303,6 @@ const Home = () => {
             gap: 20px !important;
             padding-bottom: 50px;
           }
-          .universe-container-mobile {
-            width: 300px !important;
-            height: 300px !important;
-            transform: scale(0.85);
-            margin: 20px 0;
-          }
           .profile-section-mobile {
             width: 90% !important;
             margin: 0 auto;
@@ -316,14 +310,14 @@ const Home = () => {
         }
 
         /* 3D Orbit Animation */
-        @keyframes orbit { 
-          from { transform: rotateX(75deg) rotateZ(0deg); } 
-          to { transform: rotateX(75deg) rotateZ(360deg); } 
+        @keyframes orbitPlanet {
+          from { transform:translate(-50%,-50%) rotate(0deg); }
+          to { transform:translate(-50%,-50%) rotate(360deg); }
         }
 
-        @keyframes maintainSide {
-          from { transform: translateY(-50%) rotateX(-75deg) rotateZ(360deg); }
-          to { transform: translateY(-50%) rotateX(-75deg) rotateZ(0deg); }
+        @keyframes orbit {
+          from { transform:rotate(0deg); }
+          to { transform:rotate(360deg); }
         }
 
         .planet-3d-effect {
