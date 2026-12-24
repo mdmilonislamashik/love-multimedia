@@ -76,7 +76,8 @@ export default function ULMPersonal() {
       return;
     }
     setBusy(true);
-    const path = user.id + '/' + crypto.randomUUID() + '-' + file.name.replace(/[^a-zA-Z0-9._-]/g, '_');
+    const randomId = (window.crypto && typeof window.crypto.randomUUID === 'function') ? window.crypto.randomUUID() : (Date.now().toString(36) + '-' + Math.random().toString(36).slice(2));
+    const path = user.id + '/' + randomId + '-' + file.name.replace(/[^a-zA-Z0-9._-]/g, '_');
     try {
       const { error: storageError } = await supabase.storage.from(BUCKET).upload(path, file, {
         contentType: file.type || 'application/octet-stream', upsert: false
@@ -111,14 +112,28 @@ export default function ULMPersonal() {
     if (!window.confirm('Delete this item permanently?')) return;
     setBusy(true);
     try {
-      if (item.item_type === 'file' && item.storage_path) {
-        const { error } = await supabase.storage.from(BUCKET).remove([item.storage_path]);
+      const descendants = new Set([item.id]);
+      let changed = true;
+      while (changed) {
+        changed = false;
+        items.forEach((entry) => {
+          if (entry.parent_id && descendants.has(entry.parent_id) && !descendants.has(entry.id)) {
+            descendants.add(entry.id);
+            changed = true;
+          }
+        });
+      }
+      const deleting = items.filter((entry) => descendants.has(entry.id));
+      const paths = deleting.filter((entry) => entry.item_type === 'file' && entry.storage_path).map((entry) => entry.storage_path);
+      for (let i = 0; i < paths.length; i += 100) {
+        const { error } = await supabase.storage.from(BUCKET).remove(paths.slice(i, i + 100));
         if (error) throw error;
       }
       const { error } = await supabase.from('drive_items').delete()
         .eq('id', item.id).eq('owner_id', user.id);
       if (error) throw error;
       await loadItems(user.id);
+      setMessage('Item and all contents deleted.');
     } catch (e) { setMessage('Delete failed: ' + e.message); }
     finally { setBusy(false); }
   };
