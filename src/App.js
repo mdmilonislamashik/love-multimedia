@@ -15,6 +15,7 @@ import ULMPersonal from './pages/ULMPersonal';
 import Auth from './pages/Auth';
 import Profile from './pages/Profile';
 import MoreOptions from './pages/MoreOptions';
+import PremiumProjects from './pages/PremiumProjects';
 
 // --- Loading Component ---
 const LoadingScreen = () => (
@@ -210,6 +211,7 @@ function Navbar({ setIsLoading, session, dbUser }) {
             </div>
           )}
 
+          <Link to="/premium-projects" onClick={handleNavLinkClick} style={isMobile ? getMobileLinkStyle('#7b2ff7', '#4b16a8') : { ...baseLinkStyle, background: '#7b2ff7' }}>ULM Premium Projects</Link>
           <Link to="/more" onClick={handleNavLinkClick} style={isMobile ? getMobileLinkStyle('#007bff', '#0056b3') : { ...baseLinkStyle, background: '#007bff' }}>More Options</Link>
           {!session && <Link to="/login" onClick={handleNavLinkClick} style={isMobile ? getMobileLinkStyle('#ffc107', '#ba8b00') : { ...baseLinkStyle, background: '#ffc107', color: '#111' }}>Login</Link>}
 
@@ -276,6 +278,7 @@ function AppContent({ session }) {
             <Route path="/login" element={session ? <Navigate to="/profile" replace /> : <Auth />} />
             <Route path="/profile" element={session ? <Profile session={session} onProfileUpdate={fetchUserData} /> : <Navigate to="/login" replace />} />
             <Route path="/more" element={<MoreOptions />} />
+            <Route path="/premium-projects" element={<PremiumProjects />} />
             <Route path="/personal" element={session ? <ULMPersonal /> : <Navigate to="/login" replace />} />
             <Route path="/about" element={<About />} />
             <Route path="/services" element={<Services />} />
