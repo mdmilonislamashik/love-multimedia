@@ -5,6 +5,7 @@ import { useNavigate } from 'react-router-dom'; // রিডাইরেক্�
 const Auth = () => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [resetting, setResetting] = useState(false);
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate(); // রিডাইরেক্ট ফাংশন
 
@@ -39,6 +40,14 @@ const Auth = () => {
     }
   };
   // -------------------------------------------------------
+
+  const handlePasswordReset = async () => {
+    if (!email.trim()) return alert('Enter your email address first.');
+    setResetting(true);
+    const { error } = await supabase.auth.resetPasswordForEmail(email.trim(), { redirectTo: window.location.origin + '/login' });
+    setResetting(false);
+    alert(error ? 'Password reset failed: ' + error.message : 'Password reset email sent. Check your inbox.');
+  };
 
   // গুগল লগইন ফাংশন
   const handleGoogleLogin = async () => {
@@ -135,6 +144,7 @@ const Auth = () => {
             required
           />
           
+          <button type="button" onClick={handlePasswordReset} disabled={loading || resetting} style={authStyles.resetBtn}>{resetting ? 'Sending…' : 'Forgot password?'}</button>
           <div style={authStyles.buttonGroup}>
             <button 
               type="submit" 
@@ -212,6 +222,7 @@ const authStyles = {
     fontSize: '14px'
   },
   buttonGroup: { display: 'flex', gap: '10px', marginTop: '10px' },
+  resetBtn: { alignSelf: 'flex-end', border: 0, background: 'transparent', color: '#61dafb', cursor: 'pointer', padding: '4px 0' },
   loginBtn: { 
     flex: 1, 
     padding: '12px', 
