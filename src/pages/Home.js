@@ -119,14 +119,14 @@ const Home = () => {
   }, []);
 
   const planets = [
-    { n: "MERCURY", bn: "বুধ", cls: "mercury", c: "#A5A5A5", s: 15, o: 100, sp: "5s" },
-    { n: "VENUS", bn: "শুক্র", cls: "venus", c: "#E3BB76", s: 18, o: 130, sp: "8s" },
-    { n: "EARTH", bn: "পৃথিবী", cls: "earth", c: "#2271B3", s: 20, o: 170, sp: "12s", m: true },
-    { n: "MARS", bn: "মঙ্গল", cls: "mars", c: "#E27B58", s: 17, o: 210, sp: "16s" },
-    { n: "JUPITER", bn: "বৃহস্পতি", cls: "jupiter", c: "#D39C7E", s: 42, o: 290, sp: "25s" },
-    { n: "SATURN", bn: "শনি", cls: "saturn", c: "#C5AB6E", s: 38, o: 360, sp: "35s", r: true },
-    { n: "URANUS", bn: "ইউরেনাস", cls: "uranus", c: "#BBE1E4", s: 27, o: 430, sp: "45s" },
-    { n: "NEPTUNE", bn: "নেপচুন", cls: "neptune", c: "#6081FF", s: 27, o: 500, sp: "55s" },
+    { n: "MERCURY", bn: "বুধ", cls: "mercury", c: "#A5A5A5", s: 20, o: 100, sp: "5s" },
+    { n: "VENUS", bn: "শুক্র", cls: "venus", c: "#E3BB76", s: 24, o: 130, sp: "8s" },
+    { n: "EARTH", bn: "পৃথিবী", cls: "earth", c: "#2271B3", s: 27, o: 170, sp: "12s", m: true },
+    { n: "MARS", bn: "মঙ্গল", cls: "mars", c: "#E27B58", s: 22, o: 210, sp: "16s" },
+    { n: "JUPITER", bn: "বৃহস্পতি", cls: "jupiter", c: "#D39C7E", s: 54, o: 290, sp: "25s" },
+    { n: "SATURN", bn: "শনি", cls: "saturn", c: "#C5AB6E", s: 48, o: 360, sp: "35s", r: true },
+    { n: "URANUS", bn: "ইউরেনাস", cls: "uranus", c: "#BBE1E4", s: 36, o: 430, sp: "45s" },
+    { n: "NEPTUNE", bn: "নেপচুন", cls: "neptune", c: "#6081FF", s: 36, o: 500, sp: "55s" },
   ];
 
   return (
@@ -205,7 +205,6 @@ const Home = () => {
                   backgroundColor: p.c, 
                   boxShadow: `inset -${Math.max(2, Math.round(p.s * 0.22))}px -${Math.max(2, Math.round(p.s * 0.22))}px ${Math.round(p.s * 0.55)}px rgba(0,0,0,0.78), inset ${Math.max(1, Math.round(p.s * 0.08))}px ${Math.max(1, Math.round(p.s * 0.08))}px ${Math.round(p.s * 0.2)}px rgba(255,255,255,0.35), 0 0 15px ${p.c}`,
                   animationDuration: p.sp,
-                  animationDirection: 'reverse'
                 }}
               >
                 {p.m && <div className="moon-orbit"><div className="moon"></div></div>}
@@ -261,9 +260,10 @@ const Home = () => {
           to { transform: rotateX(75deg) rotateZ(360deg); } 
         }
 
+        /* Exact inverse of the tilted orbit transform keeps every planet facing the viewer. */
         @keyframes maintainSide {
-          from { transform: translateY(-50%) rotateX(-75deg) rotateZ(360deg); }
-          to { transform: translateY(-50%) rotateX(-75deg) rotateZ(0deg); }
+          from { transform: translateY(-50%) rotateZ(0deg) rotateX(-75deg); }
+          to { transform: translateY(-50%) rotateZ(-360deg) rotateX(-75deg); }
         }
 
         .planet-3d-effect {
@@ -288,10 +288,18 @@ const Home = () => {
 
         /* Full spherical volume: correct the counter-rotation order and add real light/shadow */
         .planet-3d-effect {
+          position: absolute;
           border-radius: 50%;
+          aspect-ratio: 1 / 1;
+          flex: 0 0 auto;
+          transform-origin: 50% 50%;
           isolation: isolate;
           background-repeat: no-repeat;
+          background-size: cover;
           backface-visibility: visible;
+          transform-style: preserve-3d;
+          will-change: transform;
+          border: 1px solid rgba(255,255,255,.16);
         }
         .planet-3d-effect::before {
           content: '';
@@ -354,9 +362,9 @@ const Home = () => {
 };
 
 const styles = {
-  container: { backgroundColor: '#000000', minHeight: '100vh', overflowX: 'hidden', position: 'relative', color: '#fff', fontFamily: "'Segoe UI', sans-serif" },
-  nebulaBlue: { position: 'absolute', width: '1200px', height: '1200px', background: 'radial-gradient(circle, rgba(0,242,255,0.08) 0%, transparent 70%)', top: '-25%', left: '-25%', zIndex: 1, filter: 'blur(60px)', pointerEvents: 'none' },
-  nebulaPurple: { position: 'absolute', width: '1200px', height: '1200px', background: 'radial-gradient(circle, rgba(124,77,255,0.08) 0%, transparent 70%)', bottom: '-25%', right: '-25%', zIndex: 1, filter: 'blur(60px)', pointerEvents: 'none' },
+  container: { backgroundColor: '#06152f', backgroundImage: 'radial-gradient(ellipse at 50% 45%, rgba(21,65,125,.38) 0%, rgba(7,27,61,.22) 42%, transparent 72%), linear-gradient(145deg, #081a3a 0%, #041027 52%, #020918 100%)', minHeight: '100vh', overflowX: 'hidden', position: 'relative', color: '#fff', fontFamily: "'Segoe UI', sans-serif" },
+  nebulaBlue: { position: 'absolute', width: '1200px', height: '1200px', background: 'radial-gradient(circle, rgba(38,174,255,0.15) 0%, rgba(14,68,140,0.06) 38%, transparent 70%)', top: '-25%', left: '-25%', zIndex: 1, filter: 'blur(60px)', pointerEvents: 'none' },
+  nebulaPurple: { position: 'absolute', width: '1200px', height: '1200px', background: 'radial-gradient(circle, rgba(93,104,255,0.13) 0%, rgba(38,57,132,0.05) 40%, transparent 70%)', bottom: '-25%', right: '-25%', zIndex: 1, filter: 'blur(60px)', pointerEvents: 'none' },
   topWrapper: { position: 'relative', zIndex: 10, padding: '40px 60px', display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' },
   headerRight: { display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: '5px' },
   glassHeader: { display: 'flex', alignItems: 'center', gap: '15px', background: 'rgba(255,255,255,0.02)', padding: '12px 28px', borderRadius: '50px', backdropFilter: 'blur(20px)', border: '1px solid rgba(255,255,255,0.08)' },
