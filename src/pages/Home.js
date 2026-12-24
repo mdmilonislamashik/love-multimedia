@@ -370,7 +370,7 @@ const styles = {
     position: 'absolute', top: '50%', left: '50%',
     border: '1px solid rgba(190,220,255,0.28)', 
     borderRadius: '50%', 
-    animation: 'orbit linear infinite',
+    animation: 'orbitTrack linear infinite',
     transform: 'translate(-50%, -50%) rotateX(75deg)',
     transformStyle: 'preserve-3d'
   },
