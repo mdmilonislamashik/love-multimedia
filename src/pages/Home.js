@@ -119,14 +119,14 @@ const Home = () => {
   }, []);
 
   const planets = [
-    { n: "MERCURY", bn: "বুধ", s: 15, o: 100, sp: "8s", cls: "mercury" },
-    { n: "VENUS", bn: "শুক্র", s: 20, o: 145, sp: "11s", cls: "venus" },
-    { n: "EARTH", bn: "পৃথিবী", s: 23, o: 190, sp: "15s", cls: "earth", m: true },
-    { n: "MARS", bn: "মঙ্গল", s: 19, o: 235, sp: "19s", cls: "mars" },
-    { n: "JUPITER", bn: "বৃহস্পতি", s: 39, o: 300, sp: "26s", cls: "jupiter" },
-    { n: "SATURN", bn: "শনি", s: 34, o: 365, sp: "34s", cls: "saturn", r: true },
-    { n: "URANUS", bn: "ইউরেনাস", s: 27, o: 430, sp: "43s", cls: "uranus" },
-    { n: "NEPTUNE", bn: "নেপচুন", s: 27, o: 500, sp: "52s", cls: "neptune" },
+    { n: "MERCURY", c: "#A5A5A5", s: 6, o: 100, sp: "5s" },
+    { n: "VENUS", c: "#E3BB76", s: 10, o: 130, sp: "8s" },
+    { n: "EARTH", c: "#2271B3", s: 11, o: 170, sp: "12s", m: true },
+    { n: "MARS", c: "#E27B58", s: 8, o: 210, sp: "16s" },
+    { n: "JUPITER", c: "#D39C7E", s: 28, o: 290, sp: "25s" },
+    { n: "SATURN", c: "#C5AB6E", s: 24, o: 360, sp: "35s", r: true },
+    { n: "URANUS", c: "#BBE1E4", s: 16, o: 430, sp: "45s" },
+    { n: "NEPTUNE", c: "#6081FF", s: 16, o: 500, sp: "55s" },
   ];
 
   return (
@@ -191,17 +191,25 @@ const Home = () => {
           </div>
         </div>
 
-        {/* 🪐 Solar System — original layout, upgraded planets only */}
+        {/* 🪐 3D Solar System */}
         <div style={styles.universeContainer} className="universe-container-mobile">
           <div style={styles.sun}></div>
-          {planets.map((p) => (
-            <div key={p.n} style={{...styles.orbit, width: p.o, height: p.o, animationDuration: p.sp}}>
-              <div className={`planet-orbiting ${p.cls}`} style={{width:p.s,height:p.s,animationDuration:p.sp,animationDirection:"reverse"}}>
-                <span className="planet-highlight"></span>
-                {p.cls === "earth" && <span className="earth-clouds"></span>}
-                {p.cls === "jupiter" && <span className="jupiter-storm"></span>}
-                {p.r && <span className="saturn-rings"></span>}
-                {p.m && <span className="earth-moon-orbit"><i></i></span>}
+          {planets.map((p, i) => (
+            <div key={i} style={{...styles.orbit, width: p.o, height: p.o, animationDuration: p.sp}}>
+              <div 
+                className="planet-3d-effect" 
+                style={{
+                  ...styles.planet, 
+                  width: p.s, 
+                  height: p.s, 
+                  backgroundColor: p.c, 
+                  boxShadow: `0 0 15px ${p.c}`,
+                  animationDuration: p.sp,
+                  animationDirection: 'reverse'
+                }}
+              >
+                {p.m && <div className="moon-orbit"><div className="moon"></div></div>}
+                {p.r && <div className="saturn-ring"></div>}
               </div>
             </div>
           ))}
@@ -210,32 +218,6 @@ const Home = () => {
 
 
       <style>{`
-        /* Keep the original clean solar-system structure; only planet surfaces are upgraded. */
-        .planet-orbiting { position:absolute; top:50%; left:-1px; border-radius:50%; transform:translateY(-50%); overflow:visible; animation:maintainSide linear infinite; transform-style:preserve-3d; box-shadow:inset -5px -4px 9px rgba(0,0,0,.72),inset 2px 2px 5px rgba(255,255,255,.36),0 0 12px rgba(92,177,255,.18); }
-        .planet-highlight { position:absolute; inset:0; border-radius:50%; background:radial-gradient(circle at 28% 23%,rgba(255,255,255,.72),rgba(255,255,255,.12) 24%,transparent 48%,rgba(0,0,0,.48) 100%); pointer-events:none; }
-        .mercury { background:radial-gradient(circle at 30% 26%,#e5e1d9,#8d8c8b 48%,#35383d 100%); }
-        .mercury::before { content:""; position:absolute; inset:20%; border-radius:50%; background:radial-gradient(circle at 35% 35%,#555 0 10%,transparent 12%),radial-gradient(circle at 70% 65%,#444 0 13%,transparent 15%),radial-gradient(circle at 40% 78%,#666 0 8%,transparent 10%); opacity:.8; }
-        .venus { background:repeating-linear-gradient(155deg,transparent 0 3px,rgba(255,239,183,.36) 4px 6px,transparent 8px 11px),radial-gradient(circle at 30% 25%,#fff0bd,#d99a43 55%,#78411f); }
-        .earth { background:radial-gradient(circle at 30% 26%,#a6f3ff,#1477c9 42%,#062b68 78%,#020d2d); }
-        .earth-clouds { position:absolute; inset:0; border-radius:50%; background:radial-gradient(ellipse at 28% 45%,#55a94e 0 13%,transparent 15%),radial-gradient(ellipse at 67% 35%,#78bd58 0 11%,transparent 13%),radial-gradient(ellipse at 58% 72%,#4c9b50 0 12%,transparent 14%),radial-gradient(ellipse at 35% 20%,rgba(255,255,255,.85) 0 7%,transparent 10%); }
-        .earth-clouds::after { content:""; position:absolute; inset:0; border-radius:50%; background:linear-gradient(125deg,transparent 30%,rgba(255,255,255,.34) 45%,transparent 58%); }
-        .mars { background:radial-gradient(circle at 30% 25%,#ffd0a1,#d45b35 48%,#6f211b 100%); }
-        .mars::before { content:""; position:absolute; width:24%; height:18%; top:28%; left:48%; border-radius:50%; background:rgba(83,29,19,.45); box-shadow:-7px 6px 0 -2px rgba(255,190,135,.38),5px -7px 0 -2px rgba(85,32,24,.45); }
-        .jupiter { background:repeating-linear-gradient(0deg,#9b6047 0 4px,#e5c5a0 5px 9px,#b67d5c 10px 13px,#f0d6b0 14px 18px); }
-        .jupiter-storm { position:absolute; width:24%; height:14%; top:56%; left:58%; border-radius:50%; background:radial-gradient(ellipse,#a94d37 0 35%,#d78a6c 60%,transparent 72%); }
-        .saturn { background:repeating-linear-gradient(0deg,#ad8c55 0 3px,#e8d5a3 4px 7px,#c5a76f 8px 10px); }
-        .saturn-rings { position:absolute; width:190%; height:68%; left:-45%; top:16%; border:3px solid rgba(231,210,159,.92); border-left-color:rgba(157,126,79,.8); border-right-color:rgba(255,235,185,.72); border-radius:50%; transform:rotateX(68deg) rotateZ(-18deg); box-shadow:0 0 7px rgba(241,211,148,.5); }
-        .uranus { background:radial-gradient(circle at 30% 24%,#e2ffff,#80d9df 48%,#287c98 100%); }
-        .uranus::after { content:""; position:absolute; inset:0; border-radius:50%; background:repeating-linear-gradient(0deg,transparent 0 5px,rgba(255,255,255,.13) 6px 7px); }
-        .neptune { background:radial-gradient(circle at 28% 25%,#8bbcff,#245bd2 48%,#071b69 100%); }
-        .neptune::after { content:""; position:absolute; width:28%; height:10%; top:57%; left:38%; border-radius:50%; background:rgba(12,35,105,.55); transform:rotate(-20deg); }
-        .earth-moon-orbit { position:absolute; width:36px; height:36px; top:50%; left:50%; margin:-18px; border:1px solid rgba(230,245,255,.24); border-radius:50%; animation:moonOrbitSpin 3s linear infinite; }
-        .earth-moon-orbit i { display:block; width:5px; height:5px; border-radius:50%; background:#e8edf4; box-shadow:0 0 6px #fff; margin:0 auto; }
-        @media (max-width:768px) {
-          .universe-container-mobile { width:300px !important; height:300px !important; transform:scale(.85); margin:20px 0 !important; }
-        }
-        @media (prefers-reduced-motion:reduce) { .planet-orbiting,.earth-moon-orbit { animation:none !important; } }
-
         /* --- Mobile Responsive Fixes --- */
         @media (max-width: 768px) {
           .main-container-mobile {
@@ -260,6 +242,12 @@ const Home = () => {
             gap: 20px !important;
             padding-bottom: 50px;
           }
+          .universe-container-mobile {
+            width: 300px !important;
+            height: 300px !important;
+            transform: scale(0.85);
+            margin: 20px 0;
+          }
           .profile-section-mobile {
             width: 90% !important;
             margin: 0 auto;
@@ -267,19 +255,14 @@ const Home = () => {
         }
 
         /* 3D Orbit Animation */
-        @keyframes orbit {
-          from { transform:translate(-50%,-50%) rotateX(75deg) rotateZ(0deg); }
-          to { transform:translate(-50%,-50%) rotateX(75deg) rotateZ(360deg); }
+        @keyframes orbit { 
+          from { transform: rotateX(75deg) rotateZ(0deg); } 
+          to { transform: rotateX(75deg) rotateZ(360deg); } 
         }
 
         @keyframes maintainSide {
-          from { transform:translateY(-50%) rotateX(-75deg) rotateZ(360deg); }
-          to { transform:translateY(-50%) rotateX(-75deg) rotateZ(0deg); }
-        }
-
-        @keyframes moonOrbitSpin {
-          from { transform:rotate(0deg); }
-          to { transform:rotate(360deg); }
+          from { transform: translateY(-50%) rotateX(-75deg) rotateZ(360deg); }
+          to { transform: translateY(-50%) rotateX(-75deg) rotateZ(0deg); }
         }
 
         .planet-3d-effect {
@@ -310,7 +293,7 @@ const Home = () => {
         .comet-3d { position: absolute; width: 200px; height: 1px; background: linear-gradient(to right, #fff, transparent); animation: cometFlow 8s linear forwards; z-index: 2; }
         .comet-3d::before { content: ''; position: absolute; width: 4px; height: 4px; background: #fff; border-radius: 50%; top: -2px; left: 0; box-shadow: 0 0 15px #fff, 0 0 30px #00f2ff; }
         
-        .moon-orbit { position: absolute; width: 25px; height: 25px; top: -10px; left: -10px; animation: moonOrbitSpin 3s linear infinite; }
+        .moon-orbit { position: absolute; width: 25px; height: 25px; top: -10px; left: -10px; animation: orbit 3s linear infinite; }
         .moon { width: 4px; height: 4px; background: #ddd; border-radius: 50%; }
         .saturn-ring { position: absolute; width: 160%; height: 40%; border: 1.5px solid rgba(197, 171, 110, 0.6); border-radius: 50%; top: 30%; left: -30%; transform: rotateX(75deg); }
         
@@ -367,11 +350,10 @@ const styles = {
     transform: 'rotateX(-20deg)'
   },
   orbit: { 
-    position: 'absolute', top: '50%', left: '50%',
-    border: '1px solid rgba(190,220,255,0.28)', 
+    position: 'absolute', 
+    border: '1.5px solid rgba(255,255,255,0.12)', 
     borderRadius: '50%', 
     animation: 'orbit linear infinite',
-    transform: 'translate(-50%, -50%) rotateX(75deg)',
     transformStyle: 'preserve-3d'
   },
   planet: { 
