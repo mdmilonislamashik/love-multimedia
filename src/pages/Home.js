@@ -175,6 +175,23 @@ const Home = () => {
 
       <div style={styles.mainContent} className="main-content-mobile">
         
+        <div style={styles.profileSection} className="profile-section-mobile">
+          <div style={styles.smartGlass}>
+            <div style={styles.avatarWrapper}>
+              <div style={styles.profileIcon}><img src={profileImg} alt="Milon Islam" style={styles.fullAvatar} /></div>
+              <div className="status-pulse"></div>
+            </div>
+            <h1 style={styles.profileName}>Milon Islam</h1>
+            <div style={styles.divider}></div>
+            <p style={styles.typewriterBox}>I am a <br/><span style={styles.highlightText}>{text}</span><span className="blinking-cursor">_</span></p>
+            
+            <button onClick={() => navigate('/personal')} className="system-btn">
+              <span className="btn-text">SYSTEM ACCESS 📂</span>
+              <div className="scan-line"></div>
+            </button>
+          </div>
+        </div>
+
         {/* 🪐 3D Solar System */}
         <div style={styles.universeContainer} className="universe-container-mobile">
           <div style={styles.sun}></div>
@@ -197,23 +214,6 @@ const Home = () => {
               </div>
             </div>
           ))}
-        </div>
-
-        <div style={styles.profileSection} className="profile-section-mobile">
-          <div style={styles.smartGlass}>
-            <div style={styles.avatarWrapper}>
-              <div style={styles.profileIcon}><img src={profileImg} alt="Milon Islam" style={styles.fullAvatar} /></div>
-              <div className="status-pulse"></div>
-            </div>
-            <h1 style={styles.profileName}>Milon Islam</h1>
-            <div style={styles.divider}></div>
-            <p style={styles.typewriterBox}>I am a <br/><span style={styles.highlightText}>{text}</span><span className="blinking-cursor">_</span></p>
-            
-            <button onClick={() => navigate('/personal')} className="system-btn">
-              <span className="btn-text">SYSTEM ACCESS 📂</span>
-              <div className="scan-line"></div>
-            </button>
-          </div>
         </div>
       </div>
 
@@ -332,12 +332,12 @@ const styles = {
   mainGreet: { fontSize: '24px', margin: 0, fontWeight: 'bold' },
   timeVal: { fontSize: '48px', fontWeight: 'bold', margin: 0, fontFamily: 'monospace' },
   stationLabel: { fontSize: '9px', color: '#7c4dff', letterSpacing: '2px' },
-  mainContent: { display: 'flex', justifyContent: 'center', gap: '80px', alignItems: 'center', minHeight: '65vh', position: 'relative', zIndex: 5 },
+  mainContent: { display: 'flex', flexDirection: 'column', justifyContent: 'flex-start', gap: '24px', alignItems: 'center', minHeight: '65vh', position: 'relative', zIndex: 5, padding: '0 16px 35px' },
   
   universeContainer: { 
     position: 'relative', 
-    width: '600px', 
-    height: '600px', 
+    width: 'min(600px, 92vw)', 
+    height: 'min(600px, 92vw)', 
     display: 'flex', 
     justifyContent: 'center', 
     alignItems: 'center',
@@ -369,7 +369,7 @@ const styles = {
     transform: 'translateY(-50%)' 
   },
 
-  profileSection: { width: '360px' },
+  profileSection: { width: 'min(100%, 520px)' },
   smartGlass: { background: 'rgba(255,255,255,0.01)', backdropFilter: 'blur(40px)', padding: '45px 35px', borderRadius: '40px', border: '1px solid rgba(255,255,255,0.05)', textAlign: 'center', boxShadow: '0 20px 50px rgba(0,0,0,0.5)' },
   avatarWrapper: { position: 'relative', width: '130px', height: '130px', margin: '0 auto 25px' },
   profileIcon: { width: '100%', height: '100%', borderRadius: '50%', border: '2px solid #00f2ff', overflow: 'hidden' },
