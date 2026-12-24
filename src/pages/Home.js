@@ -196,7 +196,7 @@ const Home = () => {
           <div style={styles.sun}></div>
           {planets.map((p) => (
             <div key={p.n} style={{...styles.orbit, width: p.o, height: p.o, animationDuration: p.sp}}>
-              <div className={`planet-orbiting ${p.cls}`} style={{width:p.s,height:p.s,animationDuration:p.sp}}>
+              <div className={`planet-orbiting ${p.cls}`} style={{width:p.s,height:p.s,animationDuration:p.sp,animationDirection:"reverse"}}>
                 <span className="planet-highlight"></span>
                 {p.cls === "earth" && <span className="earth-clouds"></span>}
                 {p.cls === "jupiter" && <span className="jupiter-storm"></span>}
@@ -267,14 +267,14 @@ const Home = () => {
         }
 
         /* 3D Orbit Animation */
-        @keyframes orbitTrack {
+        @keyframes orbit {
           from { transform:translate(-50%,-50%) rotateX(75deg) rotateZ(0deg); }
           to { transform:translate(-50%,-50%) rotateX(75deg) rotateZ(360deg); }
         }
 
-        @keyframes orbitPlanet {
-          from { transform:translate(-50%,-50%) rotate(0deg); }
-          to { transform:translate(-50%,-50%) rotate(360deg); }
+        @keyframes maintainSide {
+          from { transform:translateY(-50%) rotateX(-75deg) rotateZ(360deg); }
+          to { transform:translateY(-50%) rotateX(-75deg) rotateZ(0deg); }
         }
 
         @keyframes orbit {
@@ -370,7 +370,7 @@ const styles = {
     position: 'absolute', top: '50%', left: '50%',
     border: '1px solid rgba(190,220,255,0.28)', 
     borderRadius: '50%', 
-    animation: 'orbitTrack linear infinite',
+    animation: 'orbit linear infinite',
     transform: 'translate(-50%, -50%) rotateX(75deg)',
     transformStyle: 'preserve-3d'
   },
