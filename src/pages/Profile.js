@@ -36,48 +36,36 @@ export default function Profile({ session, onProfileUpdate }) {
 
   // ইমেজ আপলোড ফাংশন (সরাসরি ডাটাবেসে আপডেট করার লজিকসহ)
   async function uploadAvatar(event) {
+    const file = event.target.files?.[0];
+    event.target.value = '';
+    if (!file) return;
+    if (!['image/jpeg','image/png','image/webp'].includes(file.type)) {
+      alert('শুধু JPG, PNG অথবা WebP ছবি আপলোড করুন।');
+      return;
+    }
+    if (file.size > 5 * 1024 * 1024) {
+      alert('ছবির সাইজ সর্বোচ্চ 5 MB হতে পারবে।');
+      return;
+    }
     try {
       setUploading(true);
-      if (!event.target.files || event.target.files.length === 0) {
-        throw new Error('আপনাকে একটি ছবি সিলেক্ট করতে হবে।');
-      }
-
-      const file = event.target.files[0];
-      const fileExt = file.name.split('.').pop();
-      const fileName = `${user.id}-${Math.random()}.${fileExt}`;
-      const filePath = `${fileName}`;
-
-      // ১. ফাইল আপলোড
-      let { error: uploadError } = await supabase.storage
-        .from('avatars')
-        .upload(filePath, file);
-
+      const randomId = (window.crypto && typeof window.crypto.randomUUID === 'function') ? window.crypto.randomUUID() : (Date.now().toString(36) + '-' + Math.random().toString(36).slice(2));
+      const filePath = `${user.id}/${randomId}.${file.name.split('.').pop().toLowerCase()}`;
+      const { error: uploadError } = await supabase.storage.from('avatars').upload(filePath, file, {
+        contentType: file.type, upsert: false
+      });
       if (uploadError) throw uploadError;
-
-      // ২. পাবলিক ইউআরএল জেনারেট
       const { data: urlData } = supabase.storage.from('avatars').getPublicUrl(filePath);
-
-      if (urlData) {
-        const publicUrl = urlData.publicUrl;
-        setAvatarUrl(publicUrl); // লোকাল স্টেট আপডেট
-
-        // ৩. সরাসরি ডাটাবেসে সেভ (রিফ্রেশ করলে যাতে হারানো না যায়)
-        const { error: dbError } = await supabase
-          .from('profiles')
-          .upsert({ 
-             id: user.id, 
-             avatar_url: publicUrl,
-             updated_at: new Date() 
-          });
-          
-        if (dbError) throw dbError;
-        alert('✅ প্রোফাইল পিকচার আপডেট হয়েছে!');
-        
-        // Navbar বা অন্য কোথাও পরিবর্তন দেখানোর জন্য
-        if (onProfileUpdate) onProfileUpdate();
-      }
+      const publicUrl = urlData.publicUrl;
+      const { error: dbError } = await supabase.from('profiles').upsert({
+        id: user.id, avatar_url: publicUrl, updated_at: new Date().toISOString()
+      }, { onConflict: 'id' });
+      if (dbError) throw dbError;
+      setAvatarUrl(publicUrl);
+      if (onProfileUpdate) await onProfileUpdate();
+      alert('প্রোফাইল ছবি আপডেট হয়েছে!');
     } catch (error) {
-      alert('Error: ' + error.message);
+      alert('ছবি আপলোড হয়নি: ' + error.message);
     } finally {
       setUploading(false);
     }
@@ -92,13 +80,13 @@ export default function Profile({ session, onProfileUpdate }) {
         id: user.id,
         full_name: fullName,
         avatar_url: avatarUrl,
-        updated_at: new Date(),
+        updated_at: new Date().toISOString(),
       };
 
-      let { error } = await supabase.from('profiles').upsert(updates);
+      let { error } = await supabase.from('profiles').upsert(updates, { onConflict: 'id' });
       if (error) throw error;
       
-      if (onProfileUpdate) onProfileUpdate();
+      if (onProfileUpdate) await onProfileUpdate();
       alert('✅ প্রোফাইল সফলভাবে আপডেট হয়েছে!');
     } catch (error) {
       alert(error.message);
@@ -108,13 +96,13 @@ export default function Profile({ session, onProfileUpdate }) {
   }
 
   return (
-    <div style={styles.container}>
+    <div className="profile-container" style={styles.container}>
       <div style={styles.headerSection}>
         <h1 style={styles.title}>👤 My Profile</h1>
         <p style={styles.subtitle}>আপনার প্রোফাইল কাস্টমাইজ করুন এবং ব্যক্তিগত তথ্য আপডেট রাখুন।</p>
       </div>
 
-      <div style={styles.card}>
+      <div className="profile-card" style={styles.card}>
         <form onSubmit={updateProfile} style={styles.form}>
           
           <div style={styles.avatarContainer}>

@@ -5,6 +5,9 @@ import { useNavigate } from 'react-router-dom'; // রিডাইরেক্�
 const Auth = () => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [resetting, setResetting] = useState(false);
+  const [isRecovery, setIsRecovery] = useState(false);
+  const [newPassword, setNewPassword] = useState('');
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate(); // রিডাইরেক্ট ফাংশন
 
@@ -12,11 +15,19 @@ const Auth = () => {
   useEffect(() => {
     const checkUser = async () => {
       const { data: { session } } = await supabase.auth.getSession();
+      if (window.location.hash.includes('type=recovery')) {
+        setIsRecovery(true);
+        return;
+      }
       if (session) {
         navigate('/profile'); // যদি সেশন থাকে তবে ড্যাশবোর্ডে যাবে
       }
     };
     checkUser();
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((event) => {
+      if (event === 'PASSWORD_RECOVERY') setIsRecovery(true);
+    });
+    return () => subscription.unsubscribe();
   }, [navigate]);
 
   // --- নতুন সিস্টেম এড করা হয়েছে (প্রোফাইল টেবিল নিশ্চিত করার জন্য) ---
@@ -39,6 +50,27 @@ const Auth = () => {
     }
   };
   // -------------------------------------------------------
+
+  const handleSetNewPassword = async (e) => {
+    e.preventDefault();
+    if (newPassword.length < 8) return alert('Password must be at least 8 characters.');
+    setLoading(true);
+    const { error } = await supabase.auth.updateUser({ password: newPassword });
+    setLoading(false);
+    if (error) return alert('Password update failed: ' + error.message);
+    alert('Password updated successfully. Please sign in.');
+    await supabase.auth.signOut();
+    setIsRecovery(false);
+    navigate('/login', { replace: true });
+  };
+
+  const handlePasswordReset = async () => {
+    if (!email.trim()) return alert('Enter your email address first.');
+    setResetting(true);
+    const { error } = await supabase.auth.resetPasswordForEmail(email.trim(), { redirectTo: window.location.origin + '/login' });
+    setResetting(false);
+    alert(error ? 'Password reset failed: ' + error.message : 'Password reset email sent. Check your inbox.');
+  };
 
   // গুগল লগইন ফাংশন
   const handleGoogleLogin = async () => {
@@ -97,11 +129,17 @@ const Auth = () => {
   };
 
   return (
-    <div style={authStyles.container}>
-      <div style={authStyles.card}>
+    <div className="auth-container" style={authStyles.container}>
+      <div className="auth-card" style={authStyles.card}>
         <h2 style={authStyles.title}>UNFINISHED LOVE MULTIMEDIA</h2>
-        <p style={authStyles.subtitle}>Welcome back! Please login or register.</p>
+        <p style={authStyles.subtitle}>{isRecovery ? 'Choose a new password for your account.' : 'Welcome back! Please login or register.'}</p>
 
+        {isRecovery ? (
+          <form style={authStyles.form} onSubmit={handleSetNewPassword}>
+            <input type="password" placeholder="New password (at least 8 characters)" value={newPassword} onChange={(e) => setNewPassword(e.target.value)} style={authStyles.input} minLength={8} required />
+            <button type="submit" disabled={loading} style={authStyles.loginBtn}>{loading ? 'Saving…' : 'UPDATE PASSWORD'}</button>
+          </form>
+        ) : <>
         {/* গুগল লগইন বাটন */}
         <button onClick={handleGoogleLogin} style={authStyles.googleBtn}>
           <img 
@@ -117,7 +155,7 @@ const Auth = () => {
         </div>
 
         {/* ইমেইল ও পাসওয়ার্ড ফর্ম */}
-        <form style={authStyles.form} onSubmit={(e) => e.preventDefault()}>
+        <form style={authStyles.form} onSubmit={handleLogin}>
           <input 
             type="email" 
             placeholder="Email Address" 
@@ -135,10 +173,10 @@ const Auth = () => {
             required
           />
           
+          <button type="button" onClick={handlePasswordReset} disabled={loading || resetting} style={authStyles.resetBtn}>{resetting ? 'Sending…' : 'Forgot password?'}</button>
           <div style={authStyles.buttonGroup}>
             <button 
-              type="button" 
-              onClick={handleLogin} 
+              type="submit" 
               disabled={loading} 
               style={authStyles.loginBtn}
             >
@@ -154,6 +192,7 @@ const Auth = () => {
             </button>
           </div>
         </form>
+        </>}
       </div>
     </div>
   );
@@ -213,6 +252,7 @@ const authStyles = {
     fontSize: '14px'
   },
   buttonGroup: { display: 'flex', gap: '10px', marginTop: '10px' },
+  resetBtn: { alignSelf: 'flex-end', border: 0, background: 'transparent', color: '#61dafb', cursor: 'pointer', padding: '4px 0' },
   loginBtn: { 
     flex: 1, 
     padding: '12px', 

@@ -27,14 +27,11 @@ const Services = () => {
   ];
 
   const pricingPlans = [
-    { plan: "Basic", price: "$49", features: ["Video Editing", "Basic Design", "24/7 Support"], link: "/contact", recommended: false },
-    { plan: "Premium", price: "$99", features: ["Full Web App", "VFX Editing", "Priority Support"], link: "/contact", recommended: true },
+    { plan: "Basic", price: "Custom Quote", features: ["Video Editing", "Basic Design", "24/7 Support"], link: "/contact", recommended: false },
+    { plan: "Premium", price: "Custom Quote", features: ["Full Web App", "VFX Editing", "Priority Support"], link: "/contact", recommended: true },
   ];
 
-  const testimonials = [
-    { name: "John Doe", role: "CEO, TechFlow", comment: "The video editing quality exceeded my expectations. Highly recommended!", rating: "⭐⭐⭐⭐⭐" },
-    { name: "Sifat Ahmed", role: "Youtuber", comment: "Incredible React development skills. My site is now super fast.", rating: "⭐⭐⭐⭐⭐" }
-  ];
+  // Client testimonials are omitted until genuine reviews are supplied.
 
   const faqs = [
     { q: "আপনার কাজের ডেলিভারি সময় কত?", a: "প্রজেক্টের জটিলতা অনুযায়ী সাধারণত ৩ থেকে ৭ কর্মদিবসের মধ্যে আমরা ডেলিভারি দিয়ে থাকি।" },
@@ -44,28 +41,13 @@ const Services = () => {
 
   return (
     <div style={styles.container}>
-      {/* Particles Effect Background */}
-      <div style={styles.particlesWrapper}>
-        {[...Array(20)].map((_, i) => (
-          <motion.div
-            key={i}
-            animate={{
-              y: [0, -1000],
-              opacity: [0, 0.5, 0],
-              x: Math.random() * 200 - 100
-            }}
-            transition={{
-              duration: Math.random() * 10 + 10,
-              repeat: Infinity,
-              ease: "linear",
-              delay: Math.random() * 10
-            }}
-            style={{
-              ...styles.particle,
-              left: `${Math.random() * 100}%`,
-              width: `${Math.random() * 5 + 2}px`,
-              height: `${Math.random() * 5 + 2}px`,
-            }}
+      {/* Stable decorative particles */}
+      <div style={styles.particlesWrapper} aria-hidden="true">
+        {Array.from({ length: 20 }, (_, i) => (
+          <motion.div key={i}
+            animate={{ y: [0, -1000], opacity: [0, 0.5, 0], x: [0, (i % 2 ? 1 : -1) * (24 + (i * 13) % 76)] }}
+            transition={{ duration: 14 + (i % 7) * 2, repeat: Infinity, ease: "linear", delay: (i * 1.7) % 12 }}
+            style={{ ...styles.particle, left: `${(i * 37) % 100}%`, width: `${2 + (i % 4)}px`, height: `${2 + (i % 4)}px` }}
           />
         ))}
       </div>
@@ -146,19 +128,7 @@ const Services = () => {
 
       <div style={styles.divider}></div>
 
-      {/* Testimonial Section */}
-      <h2 style={styles.heading}>What Clients <span style={{ color: '#48bb78' }}>Say</span></h2>
-      <div style={styles.testimonialGrid}>
-        {testimonials.map((t, index) => (
-          <motion.div key={index} initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} style={styles.testimonialCard}>
-            <p style={{ fontStyle: 'italic', marginBottom: '15px' }}>"{t.comment}"</p>
-            <h4 style={{ color: '#fff' }}>{t.name}</h4>
-            <p style={{ fontSize: '12px', color: '#48bb78' }}>{t.role}</p>
-            <div style={{ marginTop: '10px' }}>{t.rating}</div>
-          </motion.div>
-        ))}
-      </div>
-
+      {/* Publish genuine client reviews here once permission is confirmed. */}
       <div style={styles.divider}></div>
 
       {/* FAQ Section */}

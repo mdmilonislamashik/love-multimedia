@@ -1,16 +1,33 @@
 import React, { useState } from 'react';
+import { supabase } from '../supabaseClient';
 
 const Contact = () => {
+  const [sending, setSending] = useState(false);
+  const [formStatus, setFormStatus] = useState('');
   const [formData, setFormData] = useState({
     name: '',
     email: '',
     message: ''
   });
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    alert(`Thank you Milon Islam! Message from ${formData.name} has been sent successfully.`);
-    setFormData({ name: '', email: '', message: '' });
+    setSending(true);
+    setFormStatus('');
+    try {
+      const { error } = await supabase.from('contact_messages').insert({
+        name: formData.name.trim(),
+        email: formData.email.trim(),
+        message: formData.message.trim()
+      });
+      if (error) throw error;
+      setFormStatus('আপনার মেসেজ সফলভাবে জমা হয়েছে। ধন্যবাদ!');
+      setFormData({ name: '', email: '', message: '' });
+    } catch (error) {
+      setFormStatus('মেসেজ পাঠানো যায়নি: ' + error.message);
+    } finally {
+      setSending(false);
+    }
   };
 
   const handleChange = (e) => {
@@ -22,7 +39,7 @@ const Contact = () => {
       <h1 style={styles.title}>Contact <span style={{color: '#61dafb'}}>Me</span></h1>
       <p style={styles.subtitle}>Let's build something amazing together! Send me a message below.</p>
 
-      <div style={styles.contentWrapper}>
+      <div className="contact-layout" style={styles.contentWrapper}>
         {/* Left Side: 3D Info Cards */}
         <div style={styles.infoSection}>
           <div style={styles.threeDCard}>
@@ -51,8 +68,9 @@ const Contact = () => {
         </div>
 
         {/* Right Side: 3D Floating Form */}
-        <div style={styles.formWrapper3D}>
+        <div className="contact-form-panel" style={styles.formWrapper3D}>
           <form onSubmit={handleSubmit} style={styles.form}>
+            {formStatus && <p role="status" style={{ color: formStatus.includes("সফল") ? "#55e7ff" : "#ff9b9b" }}>{formStatus}</p>}
             <div style={styles.inputContainer3D}>
               <input
                 type="text"
@@ -94,7 +112,7 @@ const Contact = () => {
               onMouseDown={(e) => e.target.style.transform = 'translateY(4px)'}
               onMouseUp={(e) => e.target.style.transform = 'translateY(0)'}
             >
-              SEND MESSAGE 🚀
+              {sending ? "SENDING..." : "SEND MESSAGE 🚀"}
             </button>
           </form>
         </div>
