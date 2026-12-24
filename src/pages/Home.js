@@ -2,7 +2,6 @@ import React, { useState, useEffect, useMemo, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 
 // কম্পোনেন্ট ইমপোর্ট
-import ProjectShowcase from '../ProjectShowcase';
 // লোগোটি এখানে ইমপোর্ট করা হলো
 import logo from '../assets/logo.png'; 
 
@@ -217,10 +216,6 @@ const Home = () => {
         </div>
       </div>
 
-      {/* --- 🚀 Project Showcase Section Added Here --- */}
-      <div style={styles.showcaseWrapper}>
-        <ProjectShowcase />
-      </div>
 
       <style>{`
         /* --- Mobile Responsive Fixes --- */
