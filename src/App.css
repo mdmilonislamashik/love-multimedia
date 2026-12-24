@@ -307,3 +307,55 @@ main article:hover, main .card:hover, main [class*="card"]:hover, main [class*="
  .projects-navbar { height: auto !important; min-height: 70px; }
  .projects-navbar ul { gap: 10px !important; flex-wrap: wrap !important; justify-content: center; }
 }
+
+
+/* Mobile navigation: keep the drawer fully off-canvas unless the menu button is tapped.
+   Prevent accidental horizontal page movement from exposing navigation or creating side gaps. */
+html, body, #root {
+  max-width: 100%;
+  overflow-x: clip;
+}
+body, #root, main {
+  touch-action: pan-y;
+}
+@media (max-width: 1024px) {
+  nav {
+    overflow: visible;
+  }
+  .animated-logo {
+    display: inline-block;
+    position: relative;
+    transform: perspective(500px) rotateX(8deg);
+    transform-origin: left center;
+    letter-spacing: .045em;
+    line-height: 1.25;
+    color: #eafaff;
+    -webkit-text-stroke: .35px rgba(255,255,255,.65);
+    text-shadow:
+      0 1px 0 #a9dfff,
+      0 2px 0 #5686c8,
+      0 3px 0 #31518f,
+      0 4px 0 #1a2e5b,
+      0 6px 8px rgba(0,0,0,.8),
+      0 0 14px rgba(85,231,255,.48);
+  }
+  .overlay-blur {
+    touch-action: pan-y;
+  }
+}
+@media (min-width: 1025px) {
+  .animated-logo {
+    display: inline-block;
+    transform: perspective(600px) rotateY(-8deg) rotateX(5deg);
+    letter-spacing: .06em;
+    color: #effaff;
+    -webkit-text-stroke: .4px rgba(255,255,255,.7);
+    text-shadow:
+      0 1px 0 #b4eaff,
+      0 2px 0 #6797db,
+      0 3px 0 #3c5fa6,
+      0 4px 0 #243c76,
+      0 7px 12px rgba(0,0,0,.75),
+      0 0 18px rgba(85,231,255,.5);
+  }
+}
