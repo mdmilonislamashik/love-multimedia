@@ -177,12 +177,15 @@ function Navbar({ setIsLoading, session, dbUser }) {
               <div style={styles.dot}></div>
             </div>
           )}
-          <div className="animated-logo">UNFINISHED LOVE MULTIMEDIA</div>
+          <div className="animated-logo" aria-label="Unfinished Love Multimedia">UNFINISHED LOVE MULTIMEDIA</div>
         </div>
 
         <div style={{
           ...styles.navLinks,
-          transform: isMobile ? (isOpen ? 'translateX(0)' : 'translateX(100%)') : 'none',
+          transform: isMobile ? (isOpen ? 'translateX(0)' : 'translateX(110%)') : 'none',
+          visibility: isMobile && !isOpen ? 'hidden' : 'visible',
+          pointerEvents: isMobile && !isOpen ? 'none' : 'auto',
+          transition: 'transform 0.28s ease, visibility 0.28s ease',
           position: isMobile ? 'fixed' : 'static',
           flexDirection: isMobile ? 'column' : 'row',
           background: isMobile ? 'linear-gradient(155deg, rgba(15,44,91,.99), rgba(57,35,105,.98), rgba(7,82,105,.98))' : 'transparent',
