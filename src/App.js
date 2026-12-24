@@ -173,11 +173,11 @@ function Navbar({ setIsLoading, session, dbUser }) {
       <nav style={styles.navbar}>
         <div style={styles.leftSection}>
           {isMobile && (
-            <div style={styles.threeDotMenu} onClick={() => setIsOpen(!isOpen)}>
-              <div style={styles.dot}></div>
-              <div style={styles.dot}></div>
-              <div style={styles.dot}></div>
-            </div>
+            <button type="button" style={styles.menuButton} onClick={() => setIsOpen(!isOpen)} aria-label={isOpen ? "Close menu" : "Open menu"} aria-expanded={isOpen}>
+              <span style={styles.menuLine}></span>
+              <span style={styles.menuLine}></span>
+              <span style={styles.menuLine}></span>
+            </button>
           )}
           <Link to="/" onClick={handleNavLinkClick} className="animated-logo" aria-label="Unfinished Love Multimedia" style={{ textDecoration: "none", cursor: "pointer" }}>UNFINISHED LOVE MULTIMEDIA</Link>
         </div>
@@ -211,8 +211,10 @@ function Navbar({ setIsLoading, session, dbUser }) {
             </div>
           )}
 
-          <Link to="/premium-projects" onClick={handleNavLinkClick} style={isMobile ? getMobileLinkStyle('#7b2ff7', '#4b16a8') : { ...baseLinkStyle, background: '#7b2ff7' }}>ULM Premium Projects</Link>
-          <Link to="/more" onClick={handleNavLinkClick} style={isMobile ? getMobileLinkStyle('#007bff', '#0056b3') : { ...baseLinkStyle, background: '#007bff' }}>More Options</Link>
+          {session && <>
+            <Link to="/premium-projects" onClick={handleNavLinkClick} style={isMobile ? getMobileLinkStyle('#7b2ff7', '#4b16a8') : { ...baseLinkStyle, background: '#7b2ff7' }}>ULM Premium Projects</Link>
+            <Link to="/more" onClick={handleNavLinkClick} style={isMobile ? getMobileLinkStyle('#007bff', '#0056b3') : { ...baseLinkStyle, background: '#007bff' }}>More Options</Link>
+          </>}
           {!session && <Link to="/login" onClick={handleNavLinkClick} style={isMobile ? getMobileLinkStyle('#ffc107', '#ba8b00') : { ...baseLinkStyle, background: '#ffc107', color: '#111' }}>Login</Link>}
 
           {!isMobile && session && <UserProfileDropdown />}
@@ -277,15 +279,15 @@ function AppContent({ session }) {
             <Route path="/" element={<Home />} />
             <Route path="/login" element={session ? <Navigate to="/profile" replace /> : <Auth />} />
             <Route path="/profile" element={session ? <Profile session={session} onProfileUpdate={fetchUserData} /> : <Navigate to="/login" replace />} />
-            <Route path="/more" element={<MoreOptions />} />
-            <Route path="/premium-projects" element={<PremiumProjects />} />
+            <Route path="/more" element={session ? <MoreOptions /> : <Navigate to="/login" replace />} />
+            <Route path="/premium-projects" element={session ? <PremiumProjects /> : <Navigate to="/login" replace />} />
             <Route path="/personal" element={session ? <ULMPersonal /> : <Navigate to="/login" replace />} />
-            <Route path="/about" element={<About />} />
-            <Route path="/services" element={<Services />} />
-            <Route path="/projects" element={<MyProjects />} />
-            <Route path="/multimedia" element={<Multimedia />} />
-            <Route path="/contact" element={<Contact />} />
-            <Route path="/world-film" element={<WorldFilm />} />
+            <Route path="/about" element={session ? <About /> : <Navigate to="/login" replace />} />
+            <Route path="/services" element={session ? <Services /> : <Navigate to="/login" replace />} />
+            <Route path="/projects" element={session ? <MyProjects /> : <Navigate to="/login" replace />} />
+            <Route path="/multimedia" element={session ? <Multimedia /> : <Navigate to="/login" replace />} />
+            <Route path="/contact" element={session ? <Contact /> : <Navigate to="/login" replace />} />
+            <Route path="/world-film" element={session ? <WorldFilm /> : <Navigate to="/login" replace />} />
             <Route path="*" element={<Navigate to="/" />} />
           </Routes>
         </div>
@@ -325,10 +327,10 @@ const baseLinkStyle = {
 };
 
 const styles = {
-  navbar: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '10px 20px', background: 'linear-gradient(110deg, #07152f, #241b50, #07384c)', borderBottom: '1px solid rgba(85,231,255,.35)', position: 'sticky', top: 0, zIndex: 1100, height: '65px' },
-  leftSection: { display: 'flex', alignItems: 'center', gap: '15px' },
-  threeDotMenu: { display: 'flex', flexDirection: 'column', gap: '4px', cursor: 'pointer', zIndex: 1200 },
-  dot: { width: '5px', height: '5px', backgroundColor: '#61dafb', borderRadius: '50%' },
+  navbar: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '6px 14px', background: 'linear-gradient(110deg, #07152f, #241b50, #07384c)', borderBottom: '1px solid rgba(85,231,255,.35)', position: 'sticky', top: 0, zIndex: 1100, minHeight: '52px', boxSizing: 'border-box' },
+  leftSection: { display: 'flex', alignItems: 'center', gap: '10px', minWidth: 0 },
+  menuButton: { display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: '5px', width: '34px', height: '34px', padding: '6px', border: '1px solid rgba(97,218,251,.35)', borderRadius: '9px', background: 'rgba(97,218,251,.08)', cursor: 'pointer', zIndex: 1200, flexShrink: 0 },
+  menuLine: { display: 'block', width: '20px', height: '2px', borderRadius: '2px', background: '#61dafb', boxShadow: '0 0 7px rgba(97,218,251,.55)' },
   navLinks: { gap: '5px', display: 'flex', alignItems: 'center' },
   loadingContainer: { position: 'fixed', top: 0, left: 0, width: '100%', height: '100%', background: 'linear-gradient(145deg, #102d59, #35245f, #07536a)', display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', zIndex: 9999 },
   
