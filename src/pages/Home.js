@@ -229,7 +229,7 @@ const Home = () => {
         .uranus::after { content:""; position:absolute; inset:0; border-radius:50%; background:repeating-linear-gradient(0deg,transparent 0 5px,rgba(255,255,255,.13) 6px 7px); }
         .neptune { background:radial-gradient(circle at 28% 25%,#8bbcff,#245bd2 48%,#071b69 100%); }
         .neptune::after { content:""; position:absolute; width:28%; height:10%; top:57%; left:38%; border-radius:50%; background:rgba(12,35,105,.55); transform:rotate(-20deg); }
-        .earth-moon-orbit { position:absolute; width:36px; height:36px; top:50%; left:50%; margin:-18px; border:1px solid rgba(230,245,255,.24); border-radius:50%; animation:orbit 3s linear infinite; }
+        .earth-moon-orbit { position:absolute; width:36px; height:36px; top:50%; left:50%; margin:-18px; border:1px solid rgba(230,245,255,.24); border-radius:50%; animation:moonOrbitSpin 3s linear infinite; }
         .earth-moon-orbit i { display:block; width:5px; height:5px; border-radius:50%; background:#e8edf4; box-shadow:0 0 6px #fff; margin:0 auto; }
         @media (max-width:768px) {
           .universe-container-mobile { width:300px !important; height:300px !important; transform:scale(.85); margin:20px 0 !important; }
@@ -277,7 +277,7 @@ const Home = () => {
           to { transform:translateY(-50%) rotateX(-75deg) rotateZ(0deg); }
         }
 
-        @keyframes orbit {
+        @keyframes moonOrbitSpin {
           from { transform:rotate(0deg); }
           to { transform:rotate(360deg); }
         }
@@ -310,7 +310,7 @@ const Home = () => {
         .comet-3d { position: absolute; width: 200px; height: 1px; background: linear-gradient(to right, #fff, transparent); animation: cometFlow 8s linear forwards; z-index: 2; }
         .comet-3d::before { content: ''; position: absolute; width: 4px; height: 4px; background: #fff; border-radius: 50%; top: -2px; left: 0; box-shadow: 0 0 15px #fff, 0 0 30px #00f2ff; }
         
-        .moon-orbit { position: absolute; width: 25px; height: 25px; top: -10px; left: -10px; animation: orbit 3s linear infinite; }
+        .moon-orbit { position: absolute; width: 25px; height: 25px; top: -10px; left: -10px; animation: moonOrbitSpin 3s linear infinite; }
         .moon { width: 4px; height: 4px; background: #ddd; border-radius: 50%; }
         .saturn-ring { position: absolute; width: 160%; height: 40%; border: 1.5px solid rgba(197, 171, 110, 0.6); border-radius: 50%; top: 30%; left: -30%; transform: rotateX(75deg); }
         
