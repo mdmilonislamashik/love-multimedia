@@ -14,6 +14,7 @@ import MyProjects from './pages/MyProjects';
 import ULMPersonal from './pages/ULMPersonal';
 import Auth from './pages/Auth';
 import Profile from './pages/Profile';
+import MoreOptions from './pages/MoreOptions';
 
 // --- Loading Component ---
 const LoadingScreen = () => (
@@ -177,7 +178,7 @@ function Navbar({ setIsLoading, session, dbUser }) {
               <div style={styles.dot}></div>
             </div>
           )}
-          <div className="animated-logo" aria-label="Unfinished Love Multimedia">UNFINISHED LOVE MULTIMEDIA</div>
+          <Link to="/" onClick={handleNavLinkClick} className="animated-logo" aria-label="Unfinished Love Multimedia" style={{ textDecoration: "none", cursor: "pointer" }}>UNFINISHED LOVE MULTIMEDIA</Link>
         </div>
 
         <div style={{
@@ -209,13 +210,7 @@ function Navbar({ setIsLoading, session, dbUser }) {
             </div>
           )}
 
-          <Link to="/" onClick={handleNavLinkClick} style={isMobile ? getMobileLinkStyle('#333', '#111') : getActiveStyle('/', styles.homeBtn)}>Home</Link>
-          <Link to="/about" onClick={handleNavLinkClick} style={isMobile ? getMobileLinkStyle('#6f42c1', '#4b2d86') : getActiveStyle('/about', styles.aboutBtn)}>About</Link>
-          <Link to="/services" onClick={handleNavLinkClick} style={isMobile ? getMobileLinkStyle('#007bff', '#0056b3') : getActiveStyle('/services', styles.servicesBtn)}>Services</Link>
-          <Link to="/projects" onClick={handleNavLinkClick} style={isMobile ? getMobileLinkStyle('#28a745', '#1e7e34') : getActiveStyle('/projects', styles.projectsBtn)}>My Projects</Link>
-          <Link to="/multimedia" onClick={handleNavLinkClick} style={isMobile ? getMobileLinkStyle('#fd7e14', '#a04e0a') : getActiveStyle('/multimedia', styles.multimediaBtn)}>Multimedia</Link>
-          <Link to="/world-film" onClick={handleNavLinkClick} style={isMobile ? getMobileLinkStyle('#ff3c3c', '#8b0000') : getActiveStyle('/world-film', styles.worldFilmBtn)}>World Film</Link>
-          <Link to="/contact" onClick={handleNavLinkClick} style={isMobile ? getMobileLinkStyle('#17a2b8', '#116a7b') : getActiveStyle('/contact', styles.contactBtn)}>Contact</Link>
+          <Link to="/more" onClick={handleNavLinkClick} style={isMobile ? getMobileLinkStyle('#007bff', '#0056b3') : { ...baseLinkStyle, background: '#007bff' }}>More Options</Link>
           {!session && <Link to="/login" onClick={handleNavLinkClick} style={isMobile ? getMobileLinkStyle('#ffc107', '#ba8b00') : { ...baseLinkStyle, background: '#ffc107', color: '#111' }}>Login</Link>}
 
           {!isMobile && session && <UserProfileDropdown />}
@@ -260,6 +255,7 @@ function AppContent({ session }) {
     switch (location.pathname) {
       case '/': return { bg: '#1a1a2e', card: '#16213e', border: '#61dafb' };
       case '/profile': return { bg: '#121212', card: '#1e1e1e', border: '#ffc107' };
+      case '/more': return { bg: '#101a35', card: '#1c2b50', border: '#61dafb' };
       case '/about': return { bg: '#2d142c', card: '#510a32', border: '#c72c41' };
       case '/services': return { bg: '#0f3443', card: '#112d32', border: '#24fe41' };
       case '/projects': return { bg: '#1d1d1d', card: '#333333', border: '#28a745' };
@@ -279,6 +275,7 @@ function AppContent({ session }) {
             <Route path="/" element={<Home />} />
             <Route path="/login" element={session ? <Navigate to="/profile" replace /> : <Auth />} />
             <Route path="/profile" element={session ? <Profile session={session} onProfileUpdate={fetchUserData} /> : <Navigate to="/login" replace />} />
+            <Route path="/more" element={<MoreOptions />} />
             <Route path="/personal" element={session ? <ULMPersonal /> : <Navigate to="/login" replace />} />
             <Route path="/about" element={<About />} />
             <Route path="/services" element={<Services />} />
