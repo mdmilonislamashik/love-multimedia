@@ -49,7 +49,8 @@ export default function Profile({ session, onProfileUpdate }) {
     }
     try {
       setUploading(true);
-      const filePath = `${user.id}/${crypto.randomUUID()}.${file.name.split('.').pop().toLowerCase()}`;
+      const randomId = (window.crypto && typeof window.crypto.randomUUID === 'function') ? window.crypto.randomUUID() : (Date.now().toString(36) + '-' + Math.random().toString(36).slice(2));
+      const filePath = `${user.id}/${randomId}.${file.name.split('.').pop().toLowerCase()}`;
       const { error: uploadError } = await supabase.storage.from('avatars').upload(filePath, file, {
         contentType: file.type, upsert: false
       });
