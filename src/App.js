@@ -150,10 +150,15 @@ function Navbar({ setIsLoading, session, dbUser }) {
           }
           .animated-logo { 
             animation: colorShift 5s infinite linear; 
-            font-size: clamp(14px, 4vw, 18px);
+            font-size: clamp(10px, 2.5vw, 15px);
             font-weight: 800;
             text-transform: uppercase;
             white-space: nowrap;
+            max-width: calc(100vw - 78px);
+            overflow: hidden;
+            text-overflow: ellipsis;
+            letter-spacing: .035em;
+            line-height: 1.15;
           }
           .overlay-blur {
             position: fixed;
