@@ -119,14 +119,14 @@ const Home = () => {
   }, []);
 
   const planets = [
-    { n: "MERCURY", c: "#A5A5A5", s: 6, o: 100, sp: "5s" },
-    { n: "VENUS", c: "#E3BB76", s: 10, o: 130, sp: "8s" },
-    { n: "EARTH", c: "#2271B3", s: 11, o: 170, sp: "12s", m: true },
-    { n: "MARS", c: "#E27B58", s: 8, o: 210, sp: "16s" },
-    { n: "JUPITER", c: "#D39C7E", s: 28, o: 290, sp: "25s" },
-    { n: "SATURN", c: "#C5AB6E", s: 24, o: 360, sp: "35s", r: true },
-    { n: "URANUS", c: "#BBE1E4", s: 16, o: 430, sp: "45s" },
-    { n: "NEPTUNE", c: "#6081FF", s: 16, o: 500, sp: "55s" },
+    { n: "MERCURY", bn: "বুধ", s: 15, o: 100, sp: "8s", cls: "mercury" },
+    { n: "VENUS", bn: "শুক্র", s: 20, o: 145, sp: "11s", cls: "venus" },
+    { n: "EARTH", bn: "পৃথিবী", s: 23, o: 190, sp: "15s", cls: "earth", m: true },
+    { n: "MARS", bn: "মঙ্গল", s: 19, o: 235, sp: "19s", cls: "mars" },
+    { n: "JUPITER", bn: "বৃহস্পতি", s: 39, o: 300, sp: "26s", cls: "jupiter" },
+    { n: "SATURN", bn: "শনি", s: 34, o: 365, sp: "34s", cls: "saturn", r: true },
+    { n: "URANUS", bn: "ইউরেনাস", s: 27, o: 430, sp: "43s", cls: "uranus" },
+    { n: "NEPTUNE", bn: "নেপচুন", s: 27, o: 500, sp: "52s", cls: "neptune" },
   ];
 
   return (
@@ -191,33 +191,94 @@ const Home = () => {
           </div>
         </div>
 
-        {/* 🪐 3D Solar System */}
-        <div style={styles.universeContainer} className="universe-container-mobile">
-          <div style={styles.sun}></div>
-          {planets.map((p, i) => (
-            <div key={i} style={{...styles.orbit, width: p.o, height: p.o, animationDuration: p.sp}}>
-              <div 
-                className="planet-3d-effect" 
-                style={{
-                  ...styles.planet, 
-                  width: p.s, 
-                  height: p.s, 
-                  backgroundColor: p.c, 
-                  boxShadow: `0 0 15px ${p.c}`,
-                  animationDuration: p.sp,
-                  animationDirection: 'reverse'
-                }}
-              >
-                {p.m && <div className="moon-orbit"><div className="moon"></div></div>}
-                {p.r && <div className="saturn-ring"></div>}
+        {/* 🪐 Premium 3D Solar System */}
+        <section className="solar-system-section" aria-label="Eight planets of the Solar System">
+          <div className="solar-heading">
+            <span className="solar-eyebrow">THE COSMIC NEIGHBORHOOD</span>
+            <h2>OUR SOLAR SYSTEM</h2>
+            <p>সূর্যকে কেন্দ্র করে আমাদের আটটি গ্রহের মহাজাগতিক যাত্রা</p>
+          </div>
+          <div style={styles.universeContainer} className="universe-container-mobile">
+            <div className="sun-core"><span className="sun-corona"></span></div>
+            {planets.map((p, i) => (
+              <div key={p.n} className="orbit-track" style={{ width: `${p.o / 6}%`, height: `${p.o / 6}%`, animationDuration: p.sp }}>
+                <div className={`planet-orbiting ${p.cls}`} style={{ width: p.s, height: p.s, animationDuration: p.sp }}>
+                  <span className="planet-highlight"></span>
+                  {p.cls === "earth" && <span className="earth-clouds"></span>}
+                  {p.cls === "jupiter" && <span className="jupiter-storm"></span>}
+                  {p.r && <span className="saturn-rings"></span>}
+                  {p.m && <span className="earth-moon-orbit"><i></i></span>}
+                  <span className="planet-tooltip">{p.n}</span>
+                </div>
               </div>
-            </div>
-          ))}
-        </div>
+            ))}
+          </div>
+          <div className="planet-legend">
+            {planets.map(p => <div className="planet-legend-item" key={p.n}><span className={`legend-dot ${p.cls}`}></span><span><b>{p.bn}</b><small>{p.n}</small></span></div>)}
+          </div>
+        </section>
       </div>
 
 
       <style>{`
+        /* Premium 3D solar system */
+        .solar-system-section { width:100%; display:flex; flex-direction:column; align-items:center; position:relative; z-index:6; padding:22px 0 48px; }
+        .solar-heading { text-align:center; margin:0 0 8px; }
+        .solar-eyebrow { color:#65e9ff; font-size:10px; letter-spacing:4px; font-weight:800; text-shadow:0 0 14px #00bfff; }
+        .solar-heading h2 { margin:8px 0 6px; font-size:clamp(21px,4vw,32px); letter-spacing:3px; color:#f2f8ff; text-shadow:0 0 22px rgba(75,190,255,.5); }
+        .solar-heading p { margin:0; color:#9bb4d1; font-size:13px; }
+        .universe-container-mobile { isolation:isolate; }
+        .sun-core { position:absolute; z-index:12; width:clamp(48px,12vw,76px); height:clamp(48px,12vw,76px); border-radius:50%; background:radial-gradient(circle at 34% 30%,#fff9c4 0 5%,#fff176 13%,#ffb300 43%,#f4511e 76%,#8c2100 100%); box-shadow:0 0 18px 7px rgba(255,174,0,.65),0 0 55px 22px rgba(255,103,0,.34),0 0 110px 40px rgba(255,80,0,.13),inset -8px -8px 15px rgba(111,24,0,.35); animation:sunPulse 5s ease-in-out infinite alternate; }
+        .sun-corona { position:absolute; inset:-13px; border:1px solid rgba(255,185,80,.25); border-radius:50%; box-shadow:0 0 25px rgba(255,147,41,.28); }
+        @keyframes sunPulse { from { filter:brightness(.94); } to { filter:brightness(1.14); } }
+        .orbit-track { position:absolute; border:1px solid rgba(151,205,255,.20); border-radius:50%; animation:orbit linear infinite; transform-style:preserve-3d; }
+        .orbit-track:nth-of-type(3n) { border-color:rgba(118,205,255,.27); }
+        .planet-orbiting { position:absolute; top:50%; left:-1px; border-radius:50%; transform:translateY(-50%); overflow:visible; animation:maintainSide linear infinite; transform-style:preserve-3d; box-shadow:inset -5px -4px 9px rgba(0,0,0,.72), inset 2px 2px 5px rgba(255,255,255,.36),0 0 12px rgba(92,177,255,.18); }
+        .planet-highlight { position:absolute; inset:0; border-radius:50%; background:radial-gradient(circle at 28% 23%,rgba(255,255,255,.72),rgba(255,255,255,.12) 24%,transparent 48%,rgba(0,0,0,.48) 100%); pointer-events:none; }
+        .mercury { background:radial-gradient(circle at 30% 26%,#e5e1d9,#8d8c8b 48%,#35383d 100%); }
+        .mercury::before { content:""; position:absolute; inset:20%; border-radius:50%; background:radial-gradient(circle at 35% 35%,#555 0 10%,transparent 12%),radial-gradient(circle at 70% 65%,#444 0 13%,transparent 15%),radial-gradient(circle at 40% 78%,#666 0 8%,transparent 10%); opacity:.8; }
+        .venus { background:repeating-linear-gradient(155deg,transparent 0 3px,rgba(255,239,183,.36) 4px 6px,transparent 8px 11px),radial-gradient(circle at 30% 25%,#fff0bd,#d99a43 55%,#78411f); }
+        .earth { background:radial-gradient(circle at 30% 26%,#a6f3ff,#1477c9 42%,#062b68 78%,#020d2d); }
+        .earth-clouds { position:absolute; inset:0; border-radius:50%; background:radial-gradient(ellipse at 28% 45%,#55a94e 0 13%,transparent 15%),radial-gradient(ellipse at 67% 35%,#78bd58 0 11%,transparent 13%),radial-gradient(ellipse at 58% 72%,#4c9b50 0 12%,transparent 14%),radial-gradient(ellipse at 35% 20%,rgba(255,255,255,.85) 0 7%,transparent 10%); }
+        .earth-clouds::after { content:""; position:absolute; inset:0; border-radius:50%; background:linear-gradient(125deg,transparent 30%,rgba(255,255,255,.34) 45%,transparent 58%); }
+        .mars { background:radial-gradient(circle at 30% 25%,#ffd0a1,#d45b35 48%,#6f211b 100%); }
+        .mars::before { content:""; position:absolute; width:24%; height:18%; top:28%; left:48%; border-radius:50%; background:rgba(83,29,19,.45); box-shadow:-7px 6px 0 -2px rgba(255,190,135,.38),5px -7px 0 -2px rgba(85,32,24,.45); }
+        .jupiter { background:repeating-linear-gradient(0deg,#9b6047 0 4px,#e5c5a0 5px 9px,#b67d5c 10px 13px,#f0d6b0 14px 18px); }
+        .jupiter-storm { position:absolute; width:24%; height:14%; top:56%; left:58%; border-radius:50%; background:radial-gradient(ellipse,#a94d37 0 35%,#d78a6c 60%,transparent 72%); box-shadow:0 0 4px rgba(80,25,20,.4); }
+        .saturn { background:repeating-linear-gradient(0deg,#ad8c55 0 3px,#e8d5a3 4px 7px,#c5a76f 8px 10px); }
+        .saturn-rings { position:absolute; width:190%; height:68%; left:-45%; top:16%; border:3px solid rgba(231,210,159,.92); border-left-color:rgba(157,126,79,.8); border-right-color:rgba(255,235,185,.72); border-radius:50%; transform:rotateX(68deg) rotateZ(-18deg); box-shadow:0 0 7px rgba(241,211,148,.5),inset 0 0 5px rgba(255,255,255,.3); }
+        .uranus { background:radial-gradient(circle at 30% 24%,#e2ffff,#80d9df 48%,#287c98 100%); }
+        .uranus::after { content:""; position:absolute; inset:0; border-radius:50%; background:repeating-linear-gradient(0deg,transparent 0 5px,rgba(255,255,255,.13) 6px 7px); }
+        .neptune { background:radial-gradient(circle at 28% 25%,#8bbcff,#245bd2 48%,#071b69 100%); }
+        .neptune::after { content:""; position:absolute; width:28%; height:10%; top:57%; left:38%; border-radius:50%; background:rgba(12,35,105,.55); transform:rotate(-20deg); }
+        .earth-moon-orbit { position:absolute; width:36px; height:36px; top:50%; left:50%; margin:-18px; border:1px solid rgba(230,245,255,.24); border-radius:50%; animation:orbit 3s linear infinite; }
+        .earth-moon-orbit i { display:block; width:5px; height:5px; border-radius:50%; background:#e8edf4; box-shadow:0 0 6px #fff; margin:0 auto; }
+        .planet-tooltip { position:absolute; left:50%; top:calc(100% + 10px); transform:translateX(-50%); color:#d9f7ff; font-size:8px; font-weight:800; letter-spacing:1px; white-space:nowrap; text-shadow:0 1px 5px #000; opacity:0; transition:opacity .2s; pointer-events:none; }
+        .planet-orbiting:hover .planet-tooltip { opacity:1; }
+        .planet-legend { width:min(600px,94vw); display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin-top:8px; }
+        .planet-legend-item { display:flex; align-items:center; gap:8px; padding:9px 10px; border:1px solid rgba(124,194,255,.16); border-radius:12px; background:linear-gradient(145deg,rgba(22,42,78,.7),rgba(10,18,42,.78)); box-shadow:inset 0 1px rgba(255,255,255,.06),0 6px 18px rgba(0,0,0,.18); }
+        .legend-dot { flex:0 0 13px; width:13px; height:13px; border-radius:50%; box-shadow:inset -2px -2px 4px rgba(0,0,0,.6),0 0 8px rgba(111,203,255,.25); }
+        .legend-dot.mercury { background:linear-gradient(135deg,#e5e1d9,#555); }
+        .legend-dot.venus { background:linear-gradient(135deg,#fff0bd,#b66d2f); }
+        .legend-dot.earth { background:linear-gradient(135deg,#63d7ed 20%,#2583c9 55%,#459c48 56%); }
+        .legend-dot.mars { background:linear-gradient(135deg,#ffc18d,#a63824); }
+        .legend-dot.jupiter { background:repeating-linear-gradient(0deg,#e6c49e 0 3px,#a66a4e 4px 6px); }
+        .legend-dot.saturn { background:linear-gradient(135deg,#f1dfaa,#a98750); }
+        .legend-dot.uranus { background:linear-gradient(135deg,#e2ffff,#50aebf); }
+        .legend-dot.neptune { background:linear-gradient(135deg,#8bbcff,#163baf); }
+        .planet-legend-item b { display:block; color:#effaff; font-size:12px; line-height:1.2; }
+        .planet-legend-item small { display:block; color:#829bb9; font-size:8px; letter-spacing:.8px; margin-top:3px; }
+        @media (max-width:768px) {
+          .solar-system-section { padding-top:14px; }
+          .universe-container-mobile { width:min(600px,94vw) !important; height:min(600px,94vw) !important; transform:none !important; margin:8px 0 12px !important; }
+          .planet-legend { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+          .planet-legend-item { padding:8px; }
+          .planet-legend-item b { font-size:11px; }
+        }
+        @media (prefers-reduced-motion:reduce) {
+          .orbit-track,.planet-orbiting,.sun-core,.earth-moon-orbit { animation:none !important; }
+        }
+
         /* --- Mobile Responsive Fixes --- */
         @media (max-width: 768px) {
           .main-container-mobile {
