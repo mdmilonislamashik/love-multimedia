@@ -119,14 +119,14 @@ const Home = () => {
   }, []);
 
   const planets = [
-    { n: "MERCURY", bn: "বুধ", cls: "mercury", c: "#A5A5A5", s: 20, o: 100, sp: "5s" },
-    { n: "VENUS", bn: "শুক্র", cls: "venus", c: "#E3BB76", s: 24, o: 130, sp: "8s" },
-    { n: "EARTH", bn: "পৃথিবী", cls: "earth", c: "#2271B3", s: 27, o: 170, sp: "12s", m: true },
-    { n: "MARS", bn: "মঙ্গল", cls: "mars", c: "#E27B58", s: 22, o: 210, sp: "16s" },
-    { n: "JUPITER", bn: "বৃহস্পতি", cls: "jupiter", c: "#D39C7E", s: 54, o: 290, sp: "25s" },
-    { n: "SATURN", bn: "শনি", cls: "saturn", c: "#C5AB6E", s: 48, o: 360, sp: "35s", r: true },
-    { n: "URANUS", bn: "ইউরেনাস", cls: "uranus", c: "#BBE1E4", s: 36, o: 430, sp: "45s" },
-    { n: "NEPTUNE", bn: "নেপচুন", cls: "neptune", c: "#6081FF", s: 36, o: 500, sp: "55s" },
+    { n: "MERCURY", bn: "বুধ", cls: "mercury", c: "#A5A5A5", s: 17, o: 100, sp: "5s" },
+    { n: "VENUS", bn: "শুক্র", cls: "venus", c: "#E3BB76", s: 20, o: 130, sp: "8s" },
+    { n: "EARTH", bn: "পৃথিবী", cls: "earth", c: "#2271B3", s: 23, o: 170, sp: "12s", m: true },
+    { n: "MARS", bn: "মঙ্গল", cls: "mars", c: "#E27B58", s: 19, o: 210, sp: "16s" },
+    { n: "JUPITER", bn: "বৃহস্পতি", cls: "jupiter", c: "#D39C7E", s: 46, o: 290, sp: "25s" },
+    { n: "SATURN", bn: "শনি", cls: "saturn", c: "#C5AB6E", s: 41, o: 360, sp: "35s", r: true },
+    { n: "URANUS", bn: "ইউরেনাস", cls: "uranus", c: "#BBE1E4", s: 30, o: 430, sp: "45s" },
+    { n: "NEPTUNE", bn: "নেপচুন", cls: "neptune", c: "#6081FF", s: 30, o: 500, sp: "55s" },
   ];
 
   return (
@@ -387,11 +387,11 @@ const styles = {
     transformStyle: 'preserve-3d'
   },
   sun: { 
-    width: '75px', 
-    height: '75px', 
+    width: '96px', 
+    height: '96px', 
     borderRadius: '50%', 
     background: 'radial-gradient(circle, #ffeb3b, #f57c00)', 
-    boxShadow: '0 0 60px rgba(255,152,0,0.8)',
+    boxShadow: '0 0 78px rgba(255,152,0,0.88), 0 0 125px rgba(255,120,0,0.28)',
     position: 'absolute',
     zIndex: 10,
     transform: 'rotateX(-20deg)'
