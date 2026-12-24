@@ -194,7 +194,6 @@ const Home = () => {
         {/* 🪐 Solar System — original layout, upgraded planets only */}
         <div style={styles.universeContainer} className="universe-container-mobile">
           <div style={styles.sun}></div>
-          <svg className="solar-spiral-guide" viewBox="0 0 600 600" aria-hidden="true"><path d="M 308.0,300.0 L 309.0,300.6 L 310.0,301.3 L 310.8,302.1 L 311.6,303.1 L 312.1,304.2 L 312.5,305.3 L 312.7,306.5 L 312.6,307.8 L 312.4,309.2 L 311.9,310.5 L 311.1,311.9 L 310.1,313.2 L 308.9,314.5 L 307.4,315.8 L 305.7,317.0 L 303.7,318.0 L 301.6,319.0 L 299.2,319.8 L 296.6,320.4 L 293.9,320.9 L 291.0,321.2 L 288.0,321.2 L 285.0,321.1 L 281.8,320.7 L 278.7,320.1 L 275.6,319.2 L 272.5,318.1 L 269.5,316.7 L 266.7,315.1 L 264.0,313.3 L 261.5,311.2 L 259.2,308.9 L 257.2,306.5 L 255.5,303.8 L 254.1,300.9 L 253.1,298.0 L 252.5,294.9 L 252.3,291.7 L 252.5,288.4 L 253.1,285.1 L 254.2,281.8 L 255.7,278.5 L 257.7,275.2 L 260.1,272.1 L 263.0,269.0 L 266.4,266.2 L 270.1,263.5 L 274.3,261.0 L 278.8,258.8 L 283.7,256.8 L 288.9,255.2 L 294.4,253.9 L 300.1,252.9 L 306.0,252.4 L 312.0,252.2 L 318.2,252.4 L 324.4,253.0 L 330.5,254.0 L 336.6,255.5 L 342.6,257.4 L 348.4,259.7 L 354.0,262.4 L 359.2,265.5 L 364.2,269.0 L 368.7,272.9 L 372.7,277.0 L 376.3,281.5 L 379.3,286.3 L 381.8,291.3 L 383.6,296.5 L 384.8,301.9 L 385.3,307.4 L 385.1,313.0 L 384.2,318.6 L 382.6,324.2 L 380.2,329.8 L 377.1,335.2 L 373.3,340.5 L 368.8,345.5 L 363.7,350.3 L 357.9,354.8 L 351.5,359.0 L 344.5,362.7 L 337.0,366.1 L 329.0,368.9 L 320.6,371.2 L 311.8,373.1 L 302.8,374.3 L 293.6,375.0 L 284.2,375.0 L 274.7,374.5 L 265.3,373.3 L 256.0,371.5 L 246.8,369.1 L 237.9,366.1 L 229.3,362.4 L 221.1,358.2 L 213.4,353.4 L 206.3,348.1 L 199.8,342.4 L 194.0,336.1 L 188.9,329.5 L 184.7,322.4 L 181.3,315.1 L 178.8,307.5 L 177.3,299.7 L 176.7,291.8 L 177.2,283.8 L 178.6,275.8 L 181.0,267.9 L 184.5,260.1 L 188.9,252.4 L 194.4,245.1 L 200.8,238.0 L 208.0,231.4 L 216.2,225.2 L 225.2,219.4 L 234.9,214.3 L 245.3,209.7 L 256.3,205.9 L 267.8,202.7 L 279.8,200.2 L 292.1,198.6 L 304.7,197.7 L 317.4,197.6 L 330.2,198.4 L 343.0,200.0 L 355.5,202.4 L 367.9,205.6 L 379.8,209.7 L 391.3,214.5 L 402.2,220.1 L 412.5,226.5 L 422.0,233.5 L 430.6,241.1 L 438.3,249.3 L 445.0,258.1 L 450.7,267.3 L 455.1,276.9 L 458.5,286.8 L 460.5,297.0 L 461.3,307.3 L 460.9,317.8 L 459.1,328.2 L 456.0,338.5 L 451.6,348.6 L 446.0,358.5 L 439.1,368.0 L 431.0,377.2 L 421.7,385.8 L 411.4,393.8 L 400.0,401.2 L 387.6,407.9 L 374.5,413.8 L 360.5,418.8 L 345.9,423.0 L 330.7,426.2 L 315.1,428.4 L 299.2,429.6 L 283.1,429.9 L 267.0,429.0 L 250.9,427.2 L 235.0,424.3 L 219.5,420.3 L 204.4,415.4 L 189.9,409.4 L 176.2,402.5 L 163.2,394.7 L 151.2,386.1 L 140.3,376.7 L 130.5,366.5 L 122.0,355.8 L 114.8,344.4 L 109.0,332.6 L 104.6,320.3 L 101.8,307.8 L 100.6,295.1 L 100.9,282.2 L 102.8,269.4 L 106.3,256.7 L 111.4,244.2 L 118.1,232.0 L 126.3,220.2 L 136.0,208.9 L 147.1,198.3 L 159.5,188.3 L 173.2,179.1 L 188.0,170.8 L 203.9,163.5 L 220.7,157.2 L 238.4,151.9 L 256.7,147.8 L 275.5,144.9 L 294.7,143.1 L 314.1,142.6 L 333.7,143.4 L 353.1,145.4 L 372.3,148.7 L 391.1,153.2 L 409.4,158.9 L 427.0,165.8 L 443.7,173.9 L 459.5,183.0 L 474.1,193.2 L 487.5,204.3 L 499.5,216.2 L 510.0,229.0 L 519.0,242.4 L 526.2,256.5 L 531.8,271.0 L 535.5,285.9 L 537.4,301.0 L 537.4,316.2 L 535.6,331.5 L 531.8,346.6 L 526.1,361.6 L 518.6,376.1 L 509.3,390.2 L 498.2,403.7" /></svg>
           {planets.map((p) => (
             <div key={p.n} style={{...styles.orbit, width: p.o, height: p.o, animationDuration: p.sp}}>
               <div className={`planet-orbiting ${p.cls}`} style={{width:p.s,height:p.s,animationDuration:p.sp}}>
@@ -212,9 +211,6 @@ const Home = () => {
 
       <style>{`
         /* Keep the original clean solar-system structure; only planet surfaces are upgraded. */
-        .orbit-track { display:none; }
-        .solar-spiral-guide { position:absolute; inset:0; width:100%; height:100%; z-index:1; pointer-events:none; overflow:visible; }
-        .solar-spiral-guide path { fill:none; stroke:rgba(133,205,255,.42); stroke-width:1.35; stroke-linecap:round; stroke-dasharray:5 7; filter:drop-shadow(0 0 3px rgba(78,177,255,.38)); }
         .planet-orbiting { position:absolute; top:50%; left:-1px; border-radius:50%; transform:translateY(-50%); overflow:visible; animation:maintainSide linear infinite; transform-style:preserve-3d; box-shadow:inset -5px -4px 9px rgba(0,0,0,.72),inset 2px 2px 5px rgba(255,255,255,.36),0 0 12px rgba(92,177,255,.18); }
         .planet-highlight { position:absolute; inset:0; border-radius:50%; background:radial-gradient(circle at 28% 23%,rgba(255,255,255,.72),rgba(255,255,255,.12) 24%,transparent 48%,rgba(0,0,0,.48) 100%); pointer-events:none; }
         .mercury { background:radial-gradient(circle at 30% 26%,#e5e1d9,#8d8c8b 48%,#35383d 100%); }
@@ -271,6 +267,11 @@ const Home = () => {
         }
 
         /* 3D Orbit Animation */
+        @keyframes orbitTrack {
+          from { transform:translate(-50%,-50%) rotateX(75deg) rotateZ(0deg); }
+          to { transform:translate(-50%,-50%) rotateX(75deg) rotateZ(360deg); }
+        }
+
         @keyframes orbitPlanet {
           from { transform:translate(-50%,-50%) rotate(0deg); }
           to { transform:translate(-50%,-50%) rotate(360deg); }
@@ -367,7 +368,7 @@ const styles = {
   },
   orbit: { 
     position: 'absolute', top: '50%', left: '50%',
-    border: '1px solid rgba(255,255,255,0.035)', 
+    border: '1px solid rgba(190,220,255,0.28)', 
     borderRadius: '50%', 
     animation: 'orbit linear infinite',
     transform: 'translate(-50%, -50%) rotateX(75deg)',
