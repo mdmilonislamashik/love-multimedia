@@ -119,14 +119,14 @@ const Home = () => {
   }, []);
 
   const planets = [
-    { n: "MERCURY", bn: "বুধ", cls: "mercury", c: "#A5A5A5", s: 10, o: 100, sp: "5s" },
-    { n: "VENUS", bn: "শুক্র", cls: "venus", c: "#E3BB76", s: 13, o: 130, sp: "8s" },
-    { n: "EARTH", bn: "পৃথিবী", cls: "earth", c: "#2271B3", s: 14, o: 170, sp: "12s", m: true },
-    { n: "MARS", bn: "মঙ্গল", cls: "mars", c: "#E27B58", s: 12, o: 210, sp: "16s" },
-    { n: "JUPITER", bn: "বৃহস্পতি", cls: "jupiter", c: "#D39C7E", s: 32, o: 290, sp: "25s" },
-    { n: "SATURN", bn: "শনি", cls: "saturn", c: "#C5AB6E", s: 28, o: 360, sp: "35s", r: true },
-    { n: "URANUS", bn: "ইউরেনাস", cls: "uranus", c: "#BBE1E4", s: 20, o: 430, sp: "45s" },
-    { n: "NEPTUNE", bn: "নেপচুন", cls: "neptune", c: "#6081FF", s: 20, o: 500, sp: "55s" },
+    { n: "MERCURY", bn: "বুধ", cls: "mercury", c: "#A5A5A5", s: 15, o: 100, sp: "5s" },
+    { n: "VENUS", bn: "শুক্র", cls: "venus", c: "#E3BB76", s: 18, o: 130, sp: "8s" },
+    { n: "EARTH", bn: "পৃথিবী", cls: "earth", c: "#2271B3", s: 20, o: 170, sp: "12s", m: true },
+    { n: "MARS", bn: "মঙ্গল", cls: "mars", c: "#E27B58", s: 17, o: 210, sp: "16s" },
+    { n: "JUPITER", bn: "বৃহস্পতি", cls: "jupiter", c: "#D39C7E", s: 42, o: 290, sp: "25s" },
+    { n: "SATURN", bn: "শনি", cls: "saturn", c: "#C5AB6E", s: 38, o: 360, sp: "35s", r: true },
+    { n: "URANUS", bn: "ইউরেনাস", cls: "uranus", c: "#BBE1E4", s: 27, o: 430, sp: "45s" },
+    { n: "NEPTUNE", bn: "নেপচুন", cls: "neptune", c: "#6081FF", s: 27, o: 500, sp: "55s" },
   ];
 
   return (
@@ -203,7 +203,7 @@ const Home = () => {
                   width: p.s, 
                   height: p.s, 
                   backgroundColor: p.c, 
-                  boxShadow: `0 0 15px ${p.c}`,
+                  boxShadow: `inset -${Math.max(2, Math.round(p.s * 0.22))}px -${Math.max(2, Math.round(p.s * 0.22))}px ${Math.round(p.s * 0.55)}px rgba(0,0,0,0.78), inset ${Math.max(1, Math.round(p.s * 0.08))}px ${Math.max(1, Math.round(p.s * 0.08))}px ${Math.round(p.s * 0.2)}px rgba(255,255,255,0.35), 0 0 15px ${p.c}`,
                   animationDuration: p.sp,
                   animationDirection: 'reverse'
                 }}
@@ -285,6 +285,28 @@ const Home = () => {
         .planet-saturn { background: repeating-linear-gradient(0deg, #b18d53 0 3px, #e9d5a4 4px 7px, #c4a16a 8px 10px); }
         .planet-uranus { background: radial-gradient(circle at 28% 22%, #efffff 0%, #a1e8e8 36%, #59b8c8 70%, #22677e 100%); }
         .planet-neptune { background: radial-gradient(circle at 28% 22%, #9bc8ff 0%, #3975e6 38%, #1740a8 72%, #071744 100%); }
+
+        /* Full spherical volume: correct the counter-rotation order and add real light/shadow */
+        .planet-3d-effect {
+          border-radius: 50%;
+          isolation: isolate;
+          background-repeat: no-repeat;
+          backface-visibility: visible;
+        }
+        .planet-3d-effect::before {
+          content: '';
+          position: absolute;
+          inset: 0;
+          border-radius: 50%;
+          pointer-events: none;
+          z-index: 3;
+          background:
+            radial-gradient(ellipse at 27% 20%, rgba(255,255,255,.72) 0%, rgba(255,255,255,.24) 18%, transparent 43%),
+            radial-gradient(ellipse at 78% 82%, rgba(0,0,0,.78) 0%, rgba(0,0,0,.28) 32%, transparent 62%);
+          box-shadow: inset -3px -3px 9px rgba(0,0,0,.5), inset 2px 2px 5px rgba(255,255,255,.18);
+        }
+        .planet-3d-effect::after { z-index: 2; }
+        .planet-name { z-index: 5; }
         .planet-name { position: absolute; top: calc(100% + 5px); left: 50%; transform: translateX(-50%); color: #e7f6ff; font-size: 8px; line-height: 1; font-weight: 700; letter-spacing: .2px; white-space: nowrap; text-shadow: 0 1px 4px #000, 0 0 6px rgba(0,0,0,.9); pointer-events: none; }
         .saturn-ring { width: 190%; height: 62%; left: -45%; top: 19%; border-width: 2px; border-color: rgba(244,222,174,.9); box-shadow: 0 0 7px rgba(244,222,174,.45); }
 
