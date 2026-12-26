@@ -37,6 +37,22 @@ jobs:
       - name: Sync Capacitor Android project
         run: npx cap sync android
 
+      - name: Apply website logo to Android launcher icons
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y imagemagick
+          set -e
+          for spec in "mdpi 48 108" "hdpi 72 162" "xhdpi 96 216" "xxhdpi 144 324" "xxxhdpi 192 432"; do
+            set -- $spec
+            density=$1
+            icon_size=$2
+            foreground_size=$3
+            dir="android/app/src/main/res/mipmap-$density"
+            convert public/logo512.png -resize "${icon_size}x${icon_size}^" -gravity center -extent "${icon_size}x${icon_size}" "$dir/ic_launcher.png"
+            convert public/logo512.png -resize "${icon_size}x${icon_size}^" -gravity center -extent "${icon_size}x${icon_size}" "$dir/ic_launcher_round.png"
+            convert public/logo512.png -resize "$((foreground_size * 2 / 3))x$((foreground_size * 2 / 3))" -background none -gravity center -extent "${foreground_size}x${foreground_size}" "$dir/ic_launcher_foreground.png"
+          done
+
       - name: Make Gradle wrapper executable
         working-directory: android
         run: chmod +x gradlew
