@@ -2,7 +2,7 @@ import { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
   appId: 'com.lovemultimedia.app',
-  appName: 'Love Multimedia',
+  appName: 'Unfinished Love Multimedia',
   webDir: 'build',
   server: {
     androidScheme: 'https'
