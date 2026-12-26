@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">Love Multimedia</string>
-    <string name="title_activity_main">Love Multimedia</string>
+    <string name="app_name">Unfinished Love Multimedia</string>
+    <string name="title_activity_main">Unfinished Love Multimedia</string>
     <string name="package_name">com.lovemultimedia.app</string>
     <string name="custom_url_scheme">com.lovemultimedia.app</string>
 </resources>
